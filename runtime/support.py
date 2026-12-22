@@ -3,8 +3,9 @@ import os
 import sys
 from collections.abc import Mapping
 
-FOLDER_NAME = "Freefall"
-LEGACY_FOLDER_NAME = "che"
+FOLDER_NAME = "Airflow"
+LEGACY_FOLDER_NAMES = ("Freefall", "che")
+WINDOWS_LEGACY_FOLDER_NAMES = ("Freefall",)
 MAC_APPLICATION_SUPPORT = os.path.join("~", "Library", "Application Support")
 WINDOWS_APPDATA_VARIABLE = "APPDATA"
 WINDOWS_HOME_FOLDER = os.path.join("~", "AppData", "Roaming")
@@ -44,14 +45,18 @@ def _application_support(platform: str, variables: Mapping[str, str]) -> str:
 
 
 def settings_root(platform: str, variables: Mapping[str, str]) -> str:
-    """The user's Freefall folder for `platform`."""
+    """The user's Airflow folder for `platform`."""
     support_folder = _application_support(platform, variables)
 
     return os.path.expanduser(os.path.join(support_folder, FOLDER_NAME))
 
 
-def _legacy_file(name: str) -> str:
-    return os.path.expanduser(os.path.join(MAC_APPLICATION_SUPPORT, LEGACY_FOLDER_NAME, name))
+def _legacy_files(name: str, platform: str, variables: Mapping[str, str]) -> tuple[str, ...]:
+    """Where older names of the application kept `name`, newest name first."""
+    support_folder = os.path.expanduser(_application_support(platform, variables))
+    folder_names = WINDOWS_LEGACY_FOLDER_NAMES if platform == WINDOWS_PLATFORM else LEGACY_FOLDER_NAMES
+
+    return tuple(os.path.join(support_folder, folder_name, name) for folder_name in folder_names)
 
 
 APPLICATION_SUPPORT = _application_support(sys.platform, os.environ)
@@ -60,10 +65,10 @@ APPLICATION_SUPPORT = _application_support(sys.platform, os.environ)
 def user_file(name: str) -> str:
     r"""Where the user's file `name` is read and written.
 
-    It is in Freefall's folder: on Windows `%APPDATA%\Freefall`, under the Mac application
-    support folder elsewhere. Outside Windows a file found only in the older `che` folder stays
-    there and keeps being used there: nothing is moved, copied or deleted. Windows never reads
-    that old folder.
+    It is in Airflow's folder: on Windows `%APPDATA%\Airflow`, under the Mac application
+    support folder elsewhere. A file found only in an older folder, `Freefall` and then `che`,
+    stays there and keeps being used there: nothing is moved, copied or deleted. Windows never
+    had a `che` folder, so only `Freefall` is read there.
 
     Args:
         name: The file's name inside the folder, such as `"settings.json"`.
@@ -80,14 +85,9 @@ def user_file_for(name: str, platform: str, variables: Mapping[str, str]) -> str
         variables: The environment that holds the platform's settings root, such as `APPDATA`.
 
     Returns:
-        The path of the file, the older `che` one when only it exists under the Mac folder.
+        The path of the file: the first older one that exists when Airflow's folder has none.
     """
     current = os.path.join(settings_root(platform, variables), name)
-    if platform == WINDOWS_PLATFORM:
-        return current
+    candidates = (current, *_legacy_files(name, platform, variables))
 
-    legacy = _legacy_file(name)
-    if os.path.exists(legacy) and not os.path.exists(current):
-        return legacy
-
-    return current
+    return next((candidate for candidate in candidates if os.path.exists(candidate)), current)

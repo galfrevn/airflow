@@ -40,6 +40,10 @@ def keychain(entries, seen):
     return run
 
 
+def services(calls):
+    return [argv[argv.index("-s") + 1] for argv in calls]
+
+
 def test_a_key_stored_only_under_the_older_service_is_still_read():
     seen = []
     run = keychain({("che", "K"): "old"}, seen)
@@ -51,17 +55,17 @@ def test_a_key_stored_only_under_the_older_service_is_still_read():
 
 def test_the_new_service_wins_and_the_older_one_is_not_asked():
     seen = []
-    run = keychain({("freefall", "K"): "new", ("che", "K"): "old"}, seen)
+    run = keychain({("airflow", "K"): "new", ("che", "K"): "old"}, seen)
 
     assert secrets.get("K", run=run, environ={}) == "new"
-    assert [argv[argv.index("-s") + 1] for argv in seen] == ["freefall"]
+    assert services(seen) == ["airflow"]
 
 
 def test_a_new_key_is_stored_under_the_new_service_only():
     seen = []
 
     assert secrets.store("K", "v", run=fake(seen=seen)) is True
-    assert len(seen) == 1 and seen[0][seen[0].index("-s") + 1] == "freefall"
+    assert len(seen) == 1 and seen[0][seen[0].index("-s") + 1] == "airflow"
 
 
 def test_a_timed_out_store_fails_without_the_key_reaching_any_output(capsys, caplog):
@@ -80,9 +84,32 @@ def test_a_timed_out_store_fails_without_the_key_reaching_any_output(capsys, cap
 def test_availability_never_requests_a_password_or_retries_after_denial():
     seen = []
     assert secrets.stored("K", run=keychain({("che", "K"): "legacy"}, seen))
-    assert len(seen) == 2
+    assert services(seen) == ["airflow", "freefall", "che"]
     assert all("-w" not in call and "-g" not in call for call in seen)
 
     seen.clear()
     assert not secrets.stored("K", run=fake(code=1, seen=seen))
     assert len(seen) == 1
+
+
+def test_a_freefall_key_is_read_before_the_oldest_service_is_asked():
+    seen = []
+    run = keychain({("freefall", "K"): "old", ("che", "K"): "oldest"}, seen)
+
+    assert secrets.get("K", run=run, environ={}) == "old"
+    assert services(seen) == ["airflow", "freefall"]
+
+    seen.clear()
+    assert secrets.stored("K", run=run) is True
+    assert services(seen) == ["airflow", "freefall"]
+
+
+def test_availability_stops_at_an_older_service_that_answers_with_an_error():
+    seen = []
+
+    def run(argv, **kw):
+        seen.append(argv)
+        return SimpleNamespace(returncode={"airflow": 44, "freefall": 1, "che": 0}[services([argv])[0]])
+
+    assert secrets.stored("K", run=run) is False
+    assert services(seen) == ["airflow", "freefall"]

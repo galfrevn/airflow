@@ -288,7 +288,7 @@ fast:
             "creá una nota que diga {text}", "crear una nota que diga {text}", "nueva nota que diga {text}", "anotá {text}", "anotame {text}", "anotar {text}",
             "tomá nota de {text}", "escribí una nota {text}", "escribir una nota {text}", "creá una nota {text}", "nueva nota {text}"]
       do: ['@app notas', "key cmd+n", 'type "{text}"']
-    # The last thing Freefall remembered or did from memory was wrong: it is forgotten, and the next
+    # The last thing Airflow remembered or did from memory was wrong: it is forgotten, and the next
     # time it is planned again.
     - say: ["eso estuvo mal", "eso está mal", "no era eso", "eso no era", "ahí no era", "olvidá eso", "olvidate de eso", "no lo recuerdes", "no era ahí"]
       do: ["@forget", 'answer "Listo, lo olvidé. La próxima vez lo busco de nuevo."']
@@ -527,7 +527,7 @@ fast:
               un tramo, un trecho, un bloque, una pantalla, una página, un montón, un poco más,
               un toque más, más]
   # Short replies with no model (runtime/marks.py): when the whole request is one of these phrases,
-  # Freefall answers with a note on screen and nobody else is asked. {time}, {date} and {weekday} are
+  # Airflow answers with a note on screen and nobody else is asked. {time}, {date} and {weekday} are
   # filled from this Mac's clock, in this language.
   replies:
     - say: ["hola cómo estás", "cómo estás", "hola qué tal", "hola cómo andás", "cómo andás"]
@@ -584,7 +584,7 @@ fast:
     date: "{day} de {month}"
   weekdays: [lunes, martes, miércoles, jueves, viernes, sábado, domingo]
   months: [enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre, diciembre]
-  # Take off the screen everything Freefall drew or noted.
+  # Take off the screen everything Airflow drew or noted.
   erase_words: ["borrá los dibujos", "borra los dibujos", "borrar los dibujos", "borre los dibujos",
                 "borrá el dibujo", "borra el dibujo", "borrar el dibujo", "borre el dibujo",
                 "borrá las marcas", "borra las marcas", "borrar las marcas", "borre las marcas",
@@ -857,10 +857,10 @@ answers:
   nothing_changed: "no cambió nada mientras esperaba"
 # Voice activation phrases: the phrase the user talks to the agent with.
 # `che` is already used as a filler, so the spellings the recogniser tries also appear.
-# The free fall spellings cover spaced transcripts of the branded phrases; the bare product
+# The air flow spellings cover spaced transcripts of the branded phrases; the bare product
 # name never wakes it.
 wake: ["che", "ché", "chè", "che compu", "oye che", "hola che",
-       "hola freefall", "hola free fall", "oye freefall", "oye free fall"]
+       "hola airflow", "hola air flow", "oye airflow", "oye air flow"]
 
 list_navigation:
   page_actions: ["bajá", "bajar", "desplazate", "desplázate hacia abajo", "bajá por la página"]
@@ -1009,7 +1009,7 @@ rules:
   titled: [reproducir, reproducí, reproduce, buscar, buscá, escribir, escribí, escribe, poner, poné, pon,
            nombrar, nombrá, seleccionar, seleccioná, elegir, elegí, elige, activar, activá, desactivar, desactivá]
   # A closed list, so a remark ("siempre hace lo mismo") is not a rule. Verbs that ask, warn or confirm stay
-  # out: a rule cannot change when Freefall asks. `asking` are orders, `forbidding` what follows "nunca",
+  # out: a rule cannot change when Airflow asks. `asking` are orders, `forbidding` what follows "nunca",
   # and it holds the risky verbs, which a rule may only forbid.
   verbs: [usar, abrir, cerrar, guardar, poner, dejar, mostrar, ocultar, ordenar, nombrar, firmar, escribir,
           empezar, reproducir, buscar, seleccionar, elegir, activar, desactivar, cambiar, mover, copiar, pegar,

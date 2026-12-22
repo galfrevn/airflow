@@ -1,5 +1,6 @@
 import os
 import sys
+from pathlib import Path
 
 import pytest
 
@@ -21,6 +22,13 @@ UNSAFE_WINDOWS_ROOTS = [
     r"C:",
     "C:\\",
 ]
+
+
+def write_file(path: Path) -> Path:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("old", encoding="utf-8")
+
+    return path
 
 
 def windows_path(variables: dict[str, str]) -> str:
@@ -59,12 +67,35 @@ def test_a_missing_appdata_root_falls_back_to_the_windows_home(tmp_path, monkeyp
 def test_windows_never_reads_the_older_mac_folder(tmp_path, monkeypatch) -> None:
     monkeypatch.setenv("HOME", str(tmp_path))
     monkeypatch.setenv("USERPROFILE", str(tmp_path))
-    legacy = mac_file(str(tmp_path), support.LEGACY_FOLDER_NAME)
+    legacy = mac_file(str(tmp_path), "che")
     os.makedirs(os.path.dirname(legacy), exist_ok=True)
     with open(legacy, "w", encoding="utf-8") as file:
         file.write("old")
 
     assert windows_path({"APPDATA": WINDOWS_APPDATA}) == os.path.join(WINDOWS_APPDATA, support.FOLDER_NAME, NAME)
+
+
+def test_windows_keeps_a_file_only_in_the_freefall_folder_it_used_to_write(tmp_path, monkeypatch) -> None:
+    monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.setenv("USERPROFILE", str(tmp_path))
+    current = Path(windows_home_file(str(tmp_path)))
+    freefall = write_file(current.parents[1] / "Freefall" / NAME)
+    write_file(current.parents[1] / "che" / NAME)
+
+    assert windows_path({}) == str(freefall)
+
+    write_file(current)
+
+    assert windows_path({}) == str(current)
+
+
+def test_windows_never_reads_a_che_folder_beside_its_own(tmp_path, monkeypatch) -> None:
+    monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.setenv("USERPROFILE", str(tmp_path))
+    current = Path(windows_home_file(str(tmp_path)))
+    write_file(current.parents[1] / "che" / NAME)
+
+    assert windows_path({}) == str(current)
 
 
 def test_the_mac_layout_uses_the_application_support_folder(tmp_path, monkeypatch) -> None:
@@ -77,7 +108,7 @@ def test_the_mac_layout_uses_the_application_support_folder(tmp_path, monkeypatc
 def test_a_platform_that_is_not_windows_keeps_a_file_only_in_the_older_folder(tmp_path, monkeypatch) -> None:
     monkeypatch.setenv("HOME", str(tmp_path))
     monkeypatch.setenv("USERPROFILE", str(tmp_path))
-    legacy = mac_file(str(tmp_path), support.LEGACY_FOLDER_NAME)
+    legacy = mac_file(str(tmp_path), "che")
     os.makedirs(os.path.dirname(legacy), exist_ok=True)
     with open(legacy, "w", encoding="utf-8") as file:
         file.write("old")
@@ -103,7 +134,7 @@ def test_the_mac_application_support_folder_is_unchanged() -> None:
 def test_a_file_only_in_the_older_folder_is_used_under_the_mac_layout(tmp_path, monkeypatch) -> None:
     monkeypatch.setenv("HOME", str(tmp_path))
     monkeypatch.setenv("USERPROFILE", str(tmp_path))
-    legacy = mac_file(str(tmp_path), support.LEGACY_FOLDER_NAME)
+    legacy = mac_file(str(tmp_path), "che")
     os.makedirs(os.path.dirname(legacy), exist_ok=True)
     with open(legacy, "w", encoding="utf-8") as file:
         file.write("old")

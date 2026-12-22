@@ -5,7 +5,8 @@ for experimental coverage and limitations. To try the command
 router without downloading models or granting microphone access, start with the
 [offline demo](../README.md#setup).
 
-The development app, local paths and settings still use the name `Freefall`.
+Airflow was called Freefall until December 2026. See
+[coming from Freefall](SETUP.md#coming-from-freefall) if you used it under that name.
 
 ## Run Airflow
 

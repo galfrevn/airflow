@@ -10,7 +10,7 @@ from . import wire
 from .tools import STOP_TOOL, ToolTable, tool_name
 
 PROTOCOL_VERSION = "2025-06-18"
-SERVER_NAME = "freefall"
+SERVER_NAME = "airflow"
 IMMEDIATE_METHODS = ("ping",)
 JOIN_TIMEOUT_IN_SECONDS = 5.0
 
@@ -24,7 +24,7 @@ class Server:
         self._error_writer = error_writer
         self._write_lock = threading.Lock()
         self._requests: queue.Queue = queue.Queue()
-        self._worker = threading.Thread(target=self._work, name="freefall-mcp-requests", daemon=True)
+        self._worker = threading.Thread(target=self._work, name="airflow-mcp-requests", daemon=True)
 
     def serve(self) -> int:
         """Answer requests until the input ends."""

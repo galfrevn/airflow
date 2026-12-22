@@ -54,7 +54,7 @@ def _system_folder() -> str:
 
 
 def home() -> str:
-    """The user's folder for fetched models, where a fetch writes. FREEFALL_MODELS overrides it."""
+    """The user's folder for fetched models, where a fetch writes. AIRFLOW_MODELS overrides it."""
     over = environment.variable("MODELS")
     if over:
         return os.path.expanduser(over)
@@ -62,12 +62,12 @@ def home() -> str:
     return os.path.join(_system_folder(), support.FOLDER_NAME, "models")
 
 
-def legacy_home() -> str | None:
-    """The older `che` folder of fetched models, still read and never written; None when overridden."""
+def legacy_homes() -> tuple[str, ...]:
+    """The older folders of fetched models, newest name first, still read and never written; none when overridden."""
     if environment.variable("MODELS"):
-        return None
+        return ()
 
-    return os.path.join(_system_folder(), support.LEGACY_FOLDER_NAME, "models")
+    return tuple(os.path.join(_system_folder(), name, "models") for name in support.LEGACY_FOLDER_NAMES)
 
 
 def lock() -> dict:
@@ -102,8 +102,8 @@ def _complete(folder: str, files: dict) -> bool:
 
 
 def path(name: str) -> str | None:
-    """The folder of model `name`: the checkout's own, else the fetched one (in Freefall's folder, then in
-    the older `che` one), else None."""
+    """The folder of model `name`: the checkout's own, else the fetched one (in Airflow's folder, then in
+    the older ones, `Freefall` and `che`), else None."""
     local = os.path.join(ROOT, "models", name)
     try:
         if os.path.isdir(local) and os.listdir(local):
@@ -114,8 +114,7 @@ def path(name: str) -> str | None:
     if not files:
         return None
 
-    folders = [folder for folder in (home(), legacy_home()) if folder is not None]
-    fetched = (os.path.join(folder, name) for folder in folders)
+    fetched = (os.path.join(folder, name) for folder in (home(), *legacy_homes()))
 
     return next((folder for folder in fetched if _complete(folder, files)), None)
 
@@ -208,7 +207,7 @@ def ensure(names: list[str] | None = None, on_progress: Callable[[int, int, str]
     base = base_url()
     if not base:
         raise ModelsError("the models are not on this machine and this build names no address to fetch them from "
-                          "(data/models.yaml: base_url, or FREEFALL_MODELS_URL)")
+                          "(data/models.yaml: base_url, or AIRFLOW_MODELS_URL)")
     total = sum(int(m["bytes"]) for n in wanted for m in listed[n]["files"].values())
     done = [0]
     own = client is None

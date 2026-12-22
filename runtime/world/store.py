@@ -19,17 +19,17 @@ FILE_NAME = "world.yaml"
 ASIDE_SUFFIX = ".bad"
 ONE_LINE = 2**31 - 1
 HEADER = """\
-# What Freefall has learned to do on this Mac. You can edit or delete anything here.
+# What Airflow has learned to do on this Mac. You can edit or delete anything here.
 # skills: steps that worked, one action per line. {name} is a value taken from what you say.
 # trial: steps of a task that failed. They never run by themselves until a task that uses them ends well.
 # requests: your words, and the skills that carry them out. apps: what each control brought up, and menu shortcuts.
-# taken: skills that came with Freefall and are up to this file since they ran here. Without their entry, they are off.
-# An entry Freefall cannot read is left out, and the file as you wrote it is kept as world.yaml.bad.
+# taken: skills that came with Airflow and are up to this file since they ran here. Without their entry, they are off.
+# An entry Airflow cannot read is left out, and the file as you wrote it is kept as world.yaml.bad.
 """
 
 
 def is_enabled() -> bool:
-    """Whether this caller may use the world: never a model or an external tool, else `FREEFALL_WORLD`
+    """Whether this caller may use the world: never a model or an external tool, else `AIRFLOW_WORLD`
     for one run, else the shipped setting (data/fast.yaml: world.enabled)."""
     if not access.trusted():
         return False

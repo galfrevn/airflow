@@ -1,3 +1,4 @@
+import os
 import threading
 from collections.abc import Iterator, Mapping
 from string import printable
@@ -5,7 +6,7 @@ from string import printable
 import pytest
 
 from tests.support.clipboard_guard import ClipboardGuard, guarded_clipboard
-from runtime import host, layout, screencache
+from runtime import environment, host, layout, screencache
 from runtime.host import appcatalog, devices, events, recognition, taps
 
 _TEST_APP_PATHS = {
@@ -157,6 +158,15 @@ class _FakeAppCatalog:
         return bundle_name.casefold() in _TEST_BROWSER_NAMES
 
 
+@pytest.fixture(scope="session", autouse=True)
+def _no_variables_under_an_older_name() -> Iterator[None]:
+    """Hide what the person's shell still sets under a name the product had before."""
+    with pytest.MonkeyPatch.context() as patch:
+        for name in [name for name in os.environ if name.startswith(environment.LEGACY_PREFIXES)]:
+            patch.delenv(name)
+        yield
+
+
 @pytest.fixture(scope="session")
 def _session_app_catalog_guard() -> _FakeAppCatalog:
     return _FakeAppCatalog()
@@ -255,6 +265,6 @@ def _forgetful_world(monkeypatch: pytest.MonkeyPatch, tmp_path_factory: pytest.T
     """No test learns or reads what the person's Mac has learned, unless it turns it on in its own file, and none
     depends on the skills that ship."""
     nowhere = tmp_path_factory.getbasetemp() / "no-world"
-    monkeypatch.setenv("FREEFALL_WORLD", "0")
-    monkeypatch.setenv("FREEFALL_WORLD_FILE", str(nowhere / "world.yaml"))
-    monkeypatch.setenv("FREEFALL_WORLD_BASE", str(nowhere / "base"))
+    monkeypatch.setenv("AIRFLOW_WORLD", "0")
+    monkeypatch.setenv("AIRFLOW_WORLD_FILE", str(nowhere / "world.yaml"))
+    monkeypatch.setenv("AIRFLOW_WORLD_BASE", str(nowhere / "base"))

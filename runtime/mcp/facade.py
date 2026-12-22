@@ -118,7 +118,7 @@ class ServiceFacade:
         record = self._tasks.create(text)
         command = self._command(text, language)
         thread = threading.Thread(target=self._run_task, args=(record.identifier, command),
-                                  name="freefall-mcp-task", daemon=True)
+                                  name="airflow-mcp-task", daemon=True)
         thread.start()
         return record.identifier
 

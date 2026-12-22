@@ -3,7 +3,7 @@
 #   sh run.sh setup    install what the image lacks and fetch the base model
 # 11,000 padded tokens a batch stay far from the limit of an 80 GB card without checkpointing; 22,000 ran out of it.
 #   sh run.sh train    train within a time budget, then evaluate. Logs: pip.log, train.log.
-cd /workspace/frx
+cd /workspace/airflow
 if [ "$1" = "setup" ]; then
   pip install -q --break-system-packages "transformers>=5" peft accelerate > pip.log 2>&1
   pip uninstall -y -q --break-system-packages kernels >> pip.log 2>&1

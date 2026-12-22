@@ -6,7 +6,7 @@ type Words = { about: string; hint: string; sides?: [string, string]; stages: Re
 
 const en: Record<Graph["id"], Words> = {
   pipeline: {
-    about: "Freefall tries rules and a local model first. Cloud planning is optional; you can enable a cloud planner for the rest.",
+    about: "Airflow tries rules and a local model first. Cloud planning is optional; you can enable a cloud planner for the rest.",
     hint: "click any stage",
     stages: {
       voice: ["your voice", "microphone audio is transcribed on your mac and never leaves it"],
@@ -67,7 +67,7 @@ const en: Record<Graph["id"], Words> = {
     },
   },
   sight: {
-    about: "Freefall reads control names first, then visible text on your Mac; audio is transcribed locally. With cloud planning enabled and Look on in content mode, a vision-capable API or gateway planner can receive a window image only on eligible sight turns (when names are missing, it asks to look, or after a click or drag on a pictured point; up to 16 per request), plus a partial transcript and picture for sight drafting while you still speak, which cancelling later does not retract. Subscriptions stay text-only, controls mode reads no page text and sends no picture, and private or sensitive screens are refused.",
+    about: "Airflow reads control names first, then visible text on your Mac; audio is transcribed locally. With cloud planning enabled and Look on in content mode, a vision-capable API or gateway planner can receive a window image only on eligible sight turns (when names are missing, it asks to look, or after a click or drag on a pictured point; up to 16 per request), plus a partial transcript and picture for sight drafting while you still speak, which cancelling later does not retract. Subscriptions stay text-only, controls mode reads no page text and sends no picture, and private or sensitive screens are refused.",
     hint: "click any stage",
     stages: {
       words: ["your words", "it reads names first · that is what makes it fast"],
@@ -88,7 +88,7 @@ const en: Record<Graph["id"], Words> = {
 
 const es: typeof en = {
   pipeline: {
-    about: "Freefall primero prueba con reglas y un modelo local. El planificador en la nube es opcional; podés activarlo para el resto.",
+    about: "Airflow primero prueba con reglas y un modelo local. El planificador en la nube es opcional; podés activarlo para el resto.",
     hint: "tocá cualquier etapa",
     stages: {
       voice: ["tu voz", "el audio del micrófono se transcribe en tu mac y nunca sale de ahí"],
@@ -149,7 +149,7 @@ const es: typeof en = {
     },
   },
   sight: {
-    about: "Freefall primero usa los nombres de los controles y después lee el texto visible en tu Mac; el audio se transcribe localmente. Con el planificador en la nube activado y Mirar en modo contenido, un planificador de API o gateway que acepta imágenes puede recibir una imagen de ventana solo en turnos de vista elegibles (cuando faltan nombres, pide mirar o tras un clic o arrastre sobre un punto de la imagen; hasta 16 por pedido), y una transcripción parcial e imagen para el borrador de vista mientras todavía hablás, que cancelar después no retira. Las suscripciones siguen siendo solo texto, el modo controles no lee texto de página ni envía imágenes y las pantallas privadas o sensibles se rechazan.",
+    about: "Airflow primero usa los nombres de los controles y después lee el texto visible en tu Mac; el audio se transcribe localmente. Con el planificador en la nube activado y Mirar en modo contenido, un planificador de API o gateway que acepta imágenes puede recibir una imagen de ventana solo en turnos de vista elegibles (cuando faltan nombres, pide mirar o tras un clic o arrastre sobre un punto de la imagen; hasta 16 por pedido), y una transcripción parcial e imagen para el borrador de vista mientras todavía hablás, que cancelar después no retira. Las suscripciones siguen siendo solo texto, el modo controles no lee texto de página ni envía imágenes y las pantallas privadas o sensibles se rechazan.",
     hint: "tocá cualquier etapa",
     stages: {
       words: ["tus palabras", "primero lee nombres · por eso es rápido"],
