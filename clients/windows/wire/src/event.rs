@@ -22,6 +22,16 @@ pub struct Background {
     pub app: String,
 }
 
+/// What the request spent on its model.
+#[derive(Debug, Clone, PartialEq, Serialize)]
+pub struct Spent {
+    pub model: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cost_usd: Option<f64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cost_unknown: Option<bool>,
+}
+
 /// One activity transition.
 #[derive(Debug, Clone, PartialEq, Serialize)]
 pub struct Activity {
@@ -34,6 +44,10 @@ pub struct Activity {
     pub checking: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub guiding: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub spent: Option<Spent>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub failed: Option<bool>,
 }
 
 /// Partial or complete speech.
@@ -123,6 +137,8 @@ pub struct Looked {
 pub struct Failure {
     pub message: String,
     pub fatal: bool,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reason: Option<String>,
 }
 
 /// Records on the child's standard output.

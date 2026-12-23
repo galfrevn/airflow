@@ -29,6 +29,8 @@ pub struct Settings {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub conversation: Option<Conversation>,
     #[serde(skip_serializing_if = "Option::is_none")]
+    pub conversation_failed: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub look_always: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub judge: Option<bool>,
@@ -80,6 +82,11 @@ impl Settings {
                 "conversation",
                 "settings.conversation",
                 Conversation::from_wire,
+            )?,
+            conversation_failed: reader::optional_bool(
+                map,
+                "conversation_failed",
+                "settings.conversation_failed",
             )?,
             look_always: reader::optional_bool(map, "look_always", "settings.look_always")?,
             judge: reader::optional_bool(map, "judge", "settings.judge")?,

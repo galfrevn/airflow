@@ -31,6 +31,49 @@ fn a_state_keeps_privacy_background_and_the_two_flags() {
 }
 
 #[test]
+fn a_state_keeps_what_the_request_spent() {
+    check(
+        r#"{"v":1,"type":"state","value":"idle","spent":{"model":"m","cost_usd":0.5}}"#,
+        r#"{"v":1,"type":"state","value":"idle","spent":{"model":"m","cost_usd":0.5}}"#,
+    );
+    check(
+        r#"{"v":1,"type":"state","value":"idle","spent":{"model":"m","cost_unknown":true}}"#,
+        r#"{"v":1,"type":"state","value":"idle","spent":{"model":"m","cost_unknown":true}}"#,
+    );
+}
+
+#[test]
+fn a_state_keeps_that_the_request_failed() {
+    check(
+        r#"{"v":1,"type":"state","value":"idle","failed":true}"#,
+        r#"{"v":1,"type":"state","value":"idle","failed":true}"#,
+    );
+}
+
+#[test]
+fn an_error_keeps_its_reason() {
+    check(
+        r#"{"v":1,"type":"error","message":"m","fatal":false,"reason":"needs_model"}"#,
+        r#"{"v":1,"type":"error","message":"m","fatal":false,"reason":"needs_model"}"#,
+    );
+}
+
+#[test]
+fn a_spent_record_without_its_model_is_refused() {
+    let record = r#"{"v":1,"type":"state","value":"idle","spent":{"cost_usd":0.5}}"#;
+
+    assert!(decode_event(record.as_bytes()).is_err());
+}
+
+#[test]
+fn a_settings_record_keeps_whether_the_conversation_failed() {
+    check(
+        r#"{"v":1,"type":"settings","settings":{"language":"es","activation":"hold","hold_key":"fn","cloud":"off","account":"none","conversation_failed":true}}"#,
+        r#"{"v":1,"type":"settings","settings":{"language":"es","activation":"hold","hold_key":"fn","cloud":"off","account":"none","conversation_failed":true}}"#,
+    );
+}
+
+#[test]
 fn a_ring_carries_its_default_seconds_and_an_empty_label() {
     check(
         r#"{"v":1,"type":"overlay","op":"ring","frame":[1,2,3,4]}"#,

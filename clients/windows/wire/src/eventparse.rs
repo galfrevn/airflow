@@ -5,7 +5,7 @@ use crate::enums::{CloseReason, CoreState, PermissionState, Risk};
 use crate::error::WireError;
 use crate::event::{
     Action, Activity, Answer, Background, Closed, Confirmation, Download, Event, Failure, Looked,
-    Models, Permissions, Ready, Transcript,
+    Models, Permissions, Ready, Spent, Transcript,
 };
 use crate::learned::Learned;
 use crate::reader;
@@ -86,7 +86,22 @@ fn parse_activity(map: &Map<String, Value>) -> Result<Activity, WireError> {
         background,
         checking: reader::optional_bool(map, "checking", "state.checking")?,
         guiding: reader::optional_bool(map, "guiding", "state.guiding")?,
+        spent: parse_spent(map)?,
+        failed: reader::optional_bool(map, "failed", "state.failed")?,
     })
+}
+
+fn parse_spent(map: &Map<String, Value>) -> Result<Option<Spent>, WireError> {
+    let Some(value) = map.get("spent") else {
+        return Ok(None);
+    };
+    let spent = reader::object(value, "state.spent")?;
+
+    Ok(Some(Spent {
+        model: reader::required_string(spent, "model", "spent.model")?,
+        cost_usd: reader::optional_nonnegative_number(spent, "cost_usd", "spent.cost_usd")?,
+        cost_unknown: reader::optional_bool(spent, "cost_unknown", "spent.cost_unknown")?,
+    }))
 }
 
 fn parse_background(value: &Value) -> Result<Background, WireError> {
@@ -201,5 +216,6 @@ fn parse_failure(map: &Map<String, Value>) -> Result<Failure, WireError> {
     Ok(Failure {
         message: reader::required_string(map, "message", "error.message")?,
         fatal: reader::required_bool(map, "fatal", "error.fatal")?,
+        reason: reader::optional_string(map, "reason", "error.reason")?,
     })
 }

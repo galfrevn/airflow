@@ -32,7 +32,7 @@ pub use enums::{
 pub use error::WireError;
 pub use event::{
     Action, Activity, Answer, Background, Closed, Confirmation, Download, Event, Failure, Looked,
-    Models, Permissions, Ready, Transcript,
+    Models, Permissions, Ready, Spent, Transcript,
 };
 pub use learned::{Learned, LearnedApp, SharedFile};
 pub use limits::{MAX_RECORD_BYTES, PROTOCOL_VERSION};

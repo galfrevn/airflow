@@ -27,7 +27,9 @@ swift test --package-path clients/macos --filter everyClipKnowsItsStep
 
 Use `make test` only for integration or an explicit full run. The [Python workflow](../.github/workflows/python.yml)
 runs the suite on Ubuntu for pull requests. Pushes to main also cover macOS and a portable
-subset on Windows. The [Swift workflow](../.github/workflows/swift.yml) covers the macOS client.
+subset on Windows. The [Swift workflow](../.github/workflows/swift.yml) covers the macOS client. The
+[Rust workflow](../.github/workflows/rust.yml) tests the `wire` crate on Ubuntu and builds and tests
+`transport` and `native` on Windows, with `cargo test --locked` in each crate.
 The benchmarks in the table use simulated inputs. Running live benchmarks is a separate operation.
 
 ## Python inventory

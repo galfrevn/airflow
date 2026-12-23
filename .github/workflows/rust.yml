@@ -1,0 +1,71 @@
+name: rust
+
+# The Windows client crates. The wire crate is portable and runs on Linux; transport and native
+# are built and tested on Windows. It runs only when the client or the protocol it shares changes.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "clients/windows/**"
+      - "protocol/**"
+      - ".github/workflows/rust.yml"
+  pull_request:
+    paths:
+      - "clients/windows/**"
+      - "protocol/**"
+      - ".github/workflows/rust.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rust-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  RUST_VERSION: "1.100"
+
+jobs:
+  test:
+    name: test ${{ matrix.crate }} (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - crate: wire
+            os: ubuntu-latest
+          - crate: transport
+            os: windows-latest
+          - crate: native
+            os: windows-latest
+    defaults:
+      run:
+        shell: bash
+        working-directory: clients/windows/${{ matrix.crate }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the Rust version the crates require
+        run: |
+          rustup toolchain install "${RUST_VERSION}" --profile minimal --no-self-update
+          rustup default "${RUST_VERSION}"
+          rustc --version
+          cargo --version
+      - name: Restore the build
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            clients/windows/${{ matrix.crate }}/target
+          key: rust-${{ runner.os }}-${{ runner.arch }}-${{ env.RUST_VERSION }}-${{ matrix.crate }}-${{ hashFiles(format('clients/windows/{0}/Cargo.lock', matrix.crate)) }}
+          restore-keys: |
+            rust-${{ runner.os }}-${{ runner.arch }}-${{ env.RUST_VERSION }}-${{ matrix.crate }}-
+      - name: Test
+        run: cargo test --locked
+      - name: Build the library the app loads
+        if: matrix.crate == 'native'
+        run: cargo build --locked --release
