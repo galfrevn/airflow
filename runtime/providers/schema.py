@@ -33,6 +33,7 @@ class Vendor:
     takes_grammar: bool = False
     limit_field: str = DEFAULT_LIMIT_FIELD
     without_thought: Mapping[str, object] = field(default_factory=dict, hash=False)
+    listed_type: str = ""
 
     @property
     def is_local(self) -> bool:

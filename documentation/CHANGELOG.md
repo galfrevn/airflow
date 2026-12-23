@@ -11,6 +11,8 @@ All notable changes to Airflow are documented in this file. The format is based 
   (`data/fast.yaml: listening.stalled_words_ms`), and the noise of the room is learned while it lasts. Turning it off in
   the middle of a sentence drops that sentence without an error.
 - The size of a picture that only the planner needs ("the whole window 1440 wide 900 high") is no longer shown to the person.
+- OpenRouter, Gemini and Vercel AI Gateway open the full list of models the provider publishes, with a search, and the
+  Vercel menu has more fast and ultrafast models.
 
 ## [0.2.1] - 2026-12-23
 

@@ -26,6 +26,8 @@
 #                 think. An open model that can think does it on every turn otherwise, and its thought takes the time
 #                 and the room of the answer. Ollama and llama.cpp document reasoning_effort "none"; vLLM and mlx-lm
 #                 pass chat_template_kwargs to the template of the model; LM Studio documents neither, and gets both.
+# listed_type     optional: the "type" a listed model must have to be offered, for a vendor whose listing also holds
+#                 models that make images, video or sound. A model listed with no type is offered.
 # limit_field     optional: the field that carries the most tokens a reply may take, "max_tokens" when it is not given.
 #                 openai: its chat completions reference says that max_tokens is deprecated, that its reasoning models
 #                 reject it, and that max_completion_tokens replaces it with the same meaning.
@@ -58,6 +60,7 @@ providers:
     default_model: google/gemini-3.1-flash-lite
     wire: chat
     models_path: /models
+    listed_type: language
     vision: unknown
   openai:
     base_url: https://api.openai.com/v1

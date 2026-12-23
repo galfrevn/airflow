@@ -126,7 +126,7 @@ def _fetch(listing: Listing) -> tuple[str, ...]:
     if response.status_code != 200:
         raise ValueError(f"the {listing.vendor.account} model listing failed with HTTP {response.status_code}")
 
-    return _parse(response.json())
+    return _parse(response.json(), listing.vendor.listed_type)
 
 
 def _base_url(listing: Listing) -> str:
@@ -184,7 +184,7 @@ def _mark_stale(account: str, folder: Path) -> None:
     _write_entries(folder, entries)
 
 
-def _parse(payload: object) -> tuple[str, ...]:
+def _parse(payload: object, listed_type: str) -> tuple[str, ...]:
     entries = payload.get("data") if isinstance(payload, dict) else payload
     if not isinstance(entries, list) or (entries and not any(isinstance(entry, dict) for entry in entries)):
         raise ValueError("the model listing is not a list of models")
@@ -192,6 +192,7 @@ def _parse(payload: object) -> tuple[str, ...]:
     models = [
         entry["id"] for entry in entries
         if isinstance(entry, dict) and is_valid_model_id(entry.get("id"))
+        and (not listed_type or entry.get("type", listed_type) == listed_type)
     ]
 
     return tuple(dict.fromkeys(models))

@@ -3,7 +3,7 @@ import SwiftUI
 private enum Words {
     static let planner = Phrase("Planner", "Planificador")
     static let model = Phrase("Model", "Modelo")
-    static let modelHint = Phrase("Change the model in Providers.", "Cambiá el modelo en Proveedores.")
+    static let modelHint = Phrase("One of the models your provider lists.", "Uno de los modelos que lista tu proveedor.")
     static let change = Phrase("Change", "Cambiar")
 }
 

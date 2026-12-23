@@ -112,7 +112,7 @@ enum ProviderDecision {
         if vendor.local { return [.chooseModel] }
 
         var actions: [ProviderMenuAction] = []
-        if isUsable && !hasDefaultModel(vendor) { actions.append(.chooseModel) }
+        if isUsable && !ProviderDirectory.isCompatible(vendor) { actions.append(.chooseModel) }
         actions.append(.replaceKey)
         if isUsable { actions.append(.disconnect) }
 
@@ -171,8 +171,12 @@ struct ProviderModelMemory {
         "providers.lastModel.\(canonicalVendorName(vendorName))"
     }
 
-    /// Stores the model id only when the selection is a remote vendor's full model account.
+    /// Stores the model id of a remote vendor's full model account, and drops it for a gateway's plain one.
     func remember(_ account: Account) {
+        if Account.gateways.contains(account) {
+            preferences.setString(nil, forKey: Self.key(forVendor: account.rawValue))
+            return
+        }
         guard let selection = Self.parse(account) else { return }
 
         preferences.setString(selection.model, forKey: Self.key(forVendor: selection.vendor))

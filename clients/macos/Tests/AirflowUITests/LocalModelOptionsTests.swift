@@ -78,3 +78,21 @@ private let remoteVendor = Vendor(name: "groq", keyEnv: "GROQ_API_KEY", local: f
     #expect(english(LocalModelCopy.empty(isLocal: false)).contains("key"))
     #expect(spanish(LocalModelCopy.empty(isLocal: false)).contains("clave"))
 }
+
+@Test func aSearchKeepsTheModelsThatHoldEveryWordInOrder() {
+    let ids = ["deepseek/deepseek-v4.1-flash-1214", "deepseek/deepseek-v4.1-flash-1214-ultrafast", "zai/glm-5.3-flashx"]
+    let choices = LocalModelSpec.choices(listed: ids, activeModel: nil, vendor: remoteVendor)
+
+    #expect(LocalModelSpec.matching(choices, search: "UltraFast deepseek").map(\.id) == [ids[1]])
+    #expect(LocalModelSpec.matching(choices, search: "  ").map(\.id) == ids)
+    #expect(LocalModelSpec.matching(choices, search: "missing").isEmpty)
+}
+
+@Test func onlyAGatewayWithAPinnedModelGoesBackToAutomatic() throws {
+    let json = #"{"name":"vercel","key_env":"AI_GATEWAY_API_KEY","local":false,"usable":true}"#
+    let vercel = try JSONDecoder().decode(Vendor.self, from: Data(json.utf8))
+
+    #expect(LocalModelSpec.automaticAccount(for: vercel, activeModel: "zai/glm-5.3-flashx") == .vercel)
+    #expect(LocalModelSpec.automaticAccount(for: vercel, activeModel: nil) == nil)
+    #expect(LocalModelSpec.automaticAccount(for: localVendor, activeModel: "qwen3") == nil)
+}

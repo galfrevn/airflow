@@ -118,9 +118,12 @@ Choose a provider, open **Settings > Account and model** and pick a **Model**; t
 at once. **Recommended** groups three starting points by speed, balance, and precision. These
 suggestions reflect provider guidance. Results depend on the task, account, and service load.
 **Other models** lists the remaining choices. This page has these menus for OpenRouter, Gemini,
-Vercel AI Gateway, Claude and ChatGPT. For another provider with a saved key, right-click it in
-**Settings > Providers** and pick **Choose model**. Anthropic has no model menu in the app: it uses
-the `default_model` of `data/providers.yaml`.
+Vercel AI Gateway, Claude and ChatGPT. On OpenRouter, Gemini and Vercel AI Gateway,
+**All the provider's models** at the end of the menu opens the list the provider publishes, with a
+search. A model chosen there is used for every request until you pick another or go back to
+**Automatic** in the same window. For any provider with a saved key, right-click it in
+**Settings > Providers** and pick **Choose model**. Anthropic starts with the `default_model` of
+`data/providers.yaml`.
 
 For Claude and ChatGPT, Airflow passes the selection to the installed program. Access depends
 on your plan and CLI version. Claude's `haiku`, `sonnet`, and `opus` aliases follow the CLI's

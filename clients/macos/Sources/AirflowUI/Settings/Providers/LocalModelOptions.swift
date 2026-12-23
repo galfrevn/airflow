@@ -78,6 +78,21 @@ enum LocalModelSpec {
         return ids
     }
 
+    /// The choices whose id holds every word of a search, in order; all of them for an empty one.
+    static func matching(_ choices: [LocalModelChoice], search: String) -> [LocalModelChoice] {
+        let words = search.split(whereSeparator: \.isWhitespace)
+
+        return choices.filter { choice in words.allSatisfy { choice.id.localizedCaseInsensitiveContains($0) } }
+    }
+
+    /// The plain account that goes back to the automatic model, when one of its models is pinned.
+    static func automaticAccount(for vendor: Vendor, activeModel: String?) -> Account? {
+        let account = ProviderDirectory.account(of: vendor)
+        guard activeModel != nil, Account.gateways.contains(account) else { return nil }
+
+        return account
+    }
+
     /// The sheet state for a pending listing, valid model choices or its actionable empty state.
     static func state(isListing: Bool, listed: [String], activeModel: String?, vendor: Vendor) -> LocalModelSheetState {
         if isListing { return .loading }
@@ -90,6 +105,8 @@ enum LocalModelCopy {
     static let loading = Phrase("Loading models…", "Cargando modelos…")
     static let active = Phrase("Active", "Activo")
     static let activeModel = Phrase("Active model", "Modelo activo")
+    static let search = Phrase("Search models", "Buscar modelos")
+    static let noMatch = Phrase("No model matches your search.", "Ningún modelo coincide con tu búsqueda.")
     static let localEmpty = Phrase(
         "Couldn’t list models. Start the server on this Mac, load a model, and retry.",
         "No se pudieron listar los modelos. Iniciá el servidor en esta Mac, cargá un modelo y reintentá.")

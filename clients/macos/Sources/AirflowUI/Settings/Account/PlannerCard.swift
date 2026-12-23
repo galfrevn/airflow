@@ -6,6 +6,7 @@ private enum Words {
     static let model = Phrase("Model", "Modelo")
     static let modelHint = Phrase("Automatic takes the one your priority asks for.",
                                   "Automático toma el que pide tu prioridad.")
+    static let everyModel = Phrase("All the provider's models…", "Todos los modelos del proveedor…")
     static let priority = Phrase("Priority", "Prioridad")
     static let recover = Phrase("Switch model when stuck", "Cambiar de modelo si se traba")
     static let recoverHint = Phrase("After two steps with no effect I move to a more capable one, once.",
@@ -43,6 +44,7 @@ struct PlannerCard: View {
     let account: Account
     let policy: IntelligencePolicy
     let models: [PlannerModel]
+    var chooseFromProvider: (() -> Void)?
     let save: (IntelligencePolicy) -> Void
 
     var body: some View {
@@ -50,7 +52,7 @@ struct PlannerCard: View {
             SettingsCard {
                 SettingsRow(strings(Words.model), hint: strings(Words.modelHint)) {
                     AccountSelect(label: strings(Words.model), options: modelOptions,
-                                  selection: policy.model) { pick(\.model, $0) }
+                                  selection: policy.model, more: everyModel) { pick(\.model, $0) }
                 }
                 SettingsRow(strings(Words.priority)) {
                     SettingsSegmented(label: strings(Words.priority), options: priorities,
@@ -65,6 +67,10 @@ struct PlannerCard: View {
                 .disabled(account != .key)
             }
         }
+    }
+
+    private var everyModel: AccountSelect<String>.More? {
+        chooseFromProvider.map { AccountSelect<String>.More(title: strings(Words.everyModel), open: $0) }
     }
 
     private var priorities: [(value: String, title: String)] {

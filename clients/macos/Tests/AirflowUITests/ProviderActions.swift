@@ -286,11 +286,28 @@ private final class FakeProviderModelPreferences: ProviderModelPreferences {
         #expect(generic.text(english) != generic.text(spanish))
     }
 
-    @Test func builtInGatewayAccountsDoNotOfferChooseModelInTheMenu() throws {
-        for name in ["key", "gemini", "vercel", "anthropic", "compatible"] {
+    @Test func theCatchAllProviderDoesNotOfferChooseModelInTheMenu() throws {
+        let vendor = try makeVendor("compatible")
+
+        #expect(ProviderDecision.vendorMenu(vendor, isUsable: true) == [.replaceKey, .disconnect])
+    }
+
+    @Test func goingBackToAGatewaysAutomaticModelForgetsThePinnedOne() throws {
+        let preferences = FakeProviderModelPreferences()
+        let memory = ProviderModelMemory(preferences: preferences)
+
+        memory.remember(Account("vercel:deepseek/deepseek-v4.1-flash-1214-ultrafast"))
+        #expect(memory.modelID(for: try makeVendor("vercel")) == "deepseek/deepseek-v4.1-flash-1214-ultrafast")
+
+        memory.remember(.vercel)
+        #expect(preferences.values.isEmpty)
+    }
+
+    @Test func builtInAccountsOfferEveryModelOfTheirProviderInTheMenu() throws {
+        for name in ["key", "gemini", "vercel", "anthropic"] {
             let vendor = try makeVendor(name)
 
-            #expect(ProviderDecision.vendorMenu(vendor, isUsable: true) == [.replaceKey, .disconnect])
+            #expect(ProviderDecision.vendorMenu(vendor, isUsable: true) == [.chooseModel, .replaceKey, .disconnect])
             #expect(ProviderDecision.vendorMenu(vendor, isUsable: false) == [.replaceKey])
         }
     }

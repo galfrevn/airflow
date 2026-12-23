@@ -15,7 +15,8 @@ LOCAL_BASE_URL_ERROR = "a local vendor needs a base_url"
 LONGEST_SILENCE_IN_SECONDS = 120
 _KEY_NAME_PATTERN = re.compile(r"[A-Z][A-Z0-9_]*\Z")
 _ENTRY_FIELDS = frozenset({"account", "base_url", "key_env", "cloud", "default_model", "wire",
-                           "models_path", "vision", "silence_s", "grammar", "limit_field", "without_thought"})
+                           "models_path", "vision", "silence_s", "grammar", "limit_field", "without_thought",
+                           "listed_type"})
 _QUIRK_FIELDS = frozenset({"prefixes", "rejects_temperature", "rejects_disabled_reasoning",
                            "minimum_max_tokens", "cache_system", "caches_unasked", "thinking",
                            "points_in_thousandths"})
@@ -88,6 +89,7 @@ def _parse_vendor(name: object, entry: object) -> Vendor:
         takes_grammar=_parse_boolean(entry.get("grammar", False), name),
         limit_field=_parse_limit_field(entry.get("limit_field", DEFAULT_LIMIT_FIELD), name),
         without_thought=_parse_without_thought(entry.get("without_thought", {}), name),
+        listed_type=_parse_listed_type(entry.get("listed_type", ""), name),
     )
 
 
@@ -152,6 +154,13 @@ def _parse_limit_field(raw: object, name: str) -> str:
         raise ValueError(f"vendor {name!r} has an unknown limit field")
 
     return str(raw)
+
+
+def _parse_listed_type(raw: object, name: str) -> str:
+    if not isinstance(raw, str):
+        raise ValueError(f"vendor {name!r} has an invalid listed_type")
+
+    return raw
 
 
 def _parse_models_path(raw: object, name: str) -> str:

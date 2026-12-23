@@ -13,9 +13,15 @@ struct AccountSelect<Value: Hashable>: View {
         var section: String?
     }
 
+    struct More {
+        let title: String
+        let open: () -> Void
+    }
+
     let label: String
     let options: [Option]
     let selection: Value
+    var more: More?
     let select: (Value) -> Void
     @Environment(\.snapshot) private var snapshot
     @Environment(\.colorScheme) private var scheme
@@ -34,6 +40,10 @@ struct AccountSelect<Value: Hashable>: View {
                         } else {
                             items(group.options)
                         }
+                    }
+                    if let more {
+                        Divider()
+                        Button(more.title, action: more.open)
                     }
                 } label: { face(current) }
                 .menuStyle(.button).buttonStyle(.plain).menuIndicator(.hidden)

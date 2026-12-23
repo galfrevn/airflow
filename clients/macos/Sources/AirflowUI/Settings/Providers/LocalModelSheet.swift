@@ -8,6 +8,7 @@ struct LocalModelSheet: View {
     let select: (Account) -> Void
     let dismiss: () -> Void
     @Environment(\.colorScheme) private var scheme
+    @State private var search = ""
 
     private var strings: Strings { guide.strings }
     private var activeModel: String? { LocalModelSpec.activeModel(for: guide.selectedPlanner, vendor: vendor) }
@@ -59,16 +60,38 @@ struct LocalModelSheet: View {
                 .foregroundStyle(Palette(scheme).muted)
                 .frame(maxWidth: .infinity, minHeight: Metrics.stateHeight, alignment: .leading)
         case .models(let choices):
-            modelList(choices)
+            if choices.count > Metrics.mostWithoutSearch { searchField }
+            modelList(LocalModelSpec.matching(choices, search: search))
         }
     }
 
-    private func modelList(_ choices: [LocalModelChoice]) -> some View {
+    private var searchField: some View {
+        HStack(spacing: Metrics.inlineGap) {
+            IconView(.search, size: SettingsDesign.searchIcon, color: Palette(scheme).muted)
+            TextField(strings(LocalModelCopy.search), text: $search).textFieldStyle(.plain)
+        }
+        .figtree(Design.TypeSize.detail).padding(.horizontal, Design.Space.inline)
+        .frame(height: SettingsDesign.searchHeight)
+        .background(Palette(scheme).shade.opacity(SettingsDesign.searchFill),
+                    in: RoundedRectangle(cornerRadius: SettingsDesign.searchRadius))
+    }
+
+    @ViewBuilder private func modelList(_ choices: [LocalModelChoice]) -> some View {
+        if choices.isEmpty {
+            Text(strings(LocalModelCopy.noMatch)).figtree(Design.TypeSize.detail)
+                .foregroundStyle(Palette(scheme).muted)
+                .frame(maxWidth: .infinity, minHeight: Metrics.stateHeight, alignment: .center)
+        } else {
+            foundModels(choices)
+        }
+    }
+
+    private func foundModels(_ choices: [LocalModelChoice]) -> some View {
         let palette = Palette(scheme)
         let shape = RoundedRectangle(cornerRadius: SettingsDesign.cardRadius)
 
         return ScrollView(.vertical) {
-            VStack(spacing: 0) {
+            LazyVStack(spacing: 0) {
                 ForEach(Array(choices.enumerated()), id: \.element.id) { index, choice in
                     modelButton(choice, last: index == choices.count - 1)
                 }
@@ -108,6 +131,13 @@ struct LocalModelSheet: View {
         HStack(spacing: Metrics.gap) {
             Button(strings.intelligence(.cancel), action: dismiss).buttonStyle(SoftButton())
             Spacer()
+            if let automatic = LocalModelSpec.automaticAccount(for: vendor, activeModel: activeModel) {
+                Button(strings.intelligence(.automatic)) {
+                    select(automatic)
+                    dismiss()
+                }
+                .buttonStyle(SoftButton())
+            }
             if case .empty = state {
                 Button(strings.text(.retry), action: retry)
                     .buttonStyle(Press(primary: true, height: SettingsDesign.buttonHeight))
@@ -135,5 +165,6 @@ private enum Metrics {
     static let padding: CGFloat = Design.Space.top
     static let stateHeight: CGFloat = 96
     static let listHeight: CGFloat = 280
+    static let mostWithoutSearch = 12
     static let rowInset: CGFloat = 14
 }
