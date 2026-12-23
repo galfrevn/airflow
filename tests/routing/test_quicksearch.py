@@ -169,3 +169,16 @@ def test_local_site_and_bare_searches_preserve_conjunctions() -> None:
     steps = rules.parse("abrí YouTube y buscá flamenco y danza", "es", final=True)
     assert [(step.status, step.line) for step in steps] == [
         (READY, 'open_url "https://www.youtube.com"'), (READY, youtube("flamenco y danza"))]
+
+
+def test_search_keeps_tutorial_but_drops_video_frame() -> None:
+    rules = router()
+    cases = (
+        ("es", "buscá en google un tutorial de crochet",
+         search_line("https://www.google.com/search?q=", "tutorial de crochet")),
+        ("en", "search youtube for a tutorial on crochet", youtube("tutorial on crochet")),
+        ("en", "search youtube for a video about crochet", youtube("crochet")),
+    )
+    for language, request, expected in cases:
+        step, = rules.parse(request, language, final=True)
+        assert (step.status, step.line) == (READY, expected), request

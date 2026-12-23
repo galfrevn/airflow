@@ -470,14 +470,12 @@ fast:
                    "un video en youtube acerca de",
                    "un video en youtube que explique", "un video en youtube que muestre",
                    "un documental sobre", "un documental de", "un documental acerca de",
-                   "el documental sobre", "documental sobre", "un tutorial para",
-                   "un tutorial sobre", "un tutorial de", "el tutorial para", "tutorial para",
-                   "el tráiler de", "el trailer de",
+                   "el documental sobre", "documental sobre", "el tráiler de", "el trailer de",
                    "tráiler de", "trailer de", "algún video de",
                    "algún video sobre", "algún video que explique", "algún video que muestre",
                    "videos de", "videos sobre", "videos acerca de", "video de", "video sobre",
                    "un video con la", "un video en", "video que responda", "video que compare",
-                   "video con la", "el tutorial sobre", "tutorial sobre"]
+                   "video con la"]
   # Nouns that name a video request; with a play site or video frame they turn a polite
   # "ver" or "poner" into playback, never a risky action.
   media_words: [video, videos, trailer, trailers, tráiler, documental, documentales, tutorial,

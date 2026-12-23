@@ -417,13 +417,12 @@ fast:
                    "me a video explaining", "me a video showing", "me a video about", "me a video of",
                    "me a video by", "me a video on", "me a video with",
                    "a documentary about", "a documentary on", "a documentary of",
-                   "the documentary about", "documentary about", "a tutorial on", "a tutorial about",
-                   "a tutorial for", "the tutorial on", "tutorial on", "the trailer for",
+                   "the documentary about", "documentary about", "the trailer for",
                    "the trailer of", "trailer for", "trailer of",
                    "videos of", "videos about", "videos by", "videos on", "video of", "video about",
                    "video on youtube about",
                    "a video with the", "video with the", "video answering", "video comparing",
-                   "video that compares", "video featuring", "video for", "tutorial for"]
+                   "video that compares", "video featuring", "video for"]
   # Nouns that name a video request; with a play site or video frame they turn a polite
   # "see" or "put" into playback, never a destructive action.
   media_words: [video, videos, trailer, trailers, documentary, documentaries, tutorial, tutorials]
