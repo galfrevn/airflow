@@ -10,6 +10,10 @@
 # `search_style` says how {q} is encoded: "plus" (spaces become +, the default), "dashes"
 # (spaces become -) or "percent" (they become %20).
 #
+# `other_hosts` are other addresses the same name can be the start of ("bbc dot co dot uk"): the
+# name waits for a pause before it opens the home page, so the address that was said is the one
+# that opens.
+#
 # `player_keys` are the page player's own shortcuts (play, mute, fullscreen and so on), pressed
 # by rule with no model when that site is in front. `people` is the address of its search for
 # people or accounts, and `handle` the address of an account when its name is known.
@@ -699,6 +703,7 @@
 - id: "bbc"
   url: "https://www.bbc.com"
   names: {es: ["bbc"], en: ["bbc"]}
+  other_hosts: ["bbc.co.uk"]
   search: "https://www.bbc.co.uk/search?q={q}"
   search_style: "plus"
 

@@ -23,7 +23,7 @@ from .pack import (
 from .pack import scroll_phrases as _cached_scroll_phrases
 from .playback import TOKEN as _TOKEN, ends as _ends, starts as _starts
 from .progress.goals import parse_goal
-from .spokenaddress import address_of
+from .spokenaddress import address_of, is_cut_short, typed_address
 from .reacting.asked import is_of_what_comes
 from .site_catalog import _is_search_root as _is_search_root, config as config
 from .site_urls import (
@@ -575,7 +575,7 @@ class Router:
         sites = config()["sites"]
         if name in sites:
             compact = "".join(tok)
-            if not closed and any(k.startswith(name + " ") for k in sites):
+            if not closed and (name in config()["names_with_other_hosts"] or any(k.startswith(name + " ") for k in sites)):
                 return WAIT, None
             if compact in idx and sites.get(compact) == sites[name]:
                 return READY, _app_line(idx[compact])
@@ -961,11 +961,9 @@ class Router:
                     i, "control", BRAIN if closed else WAIT, None, said, control=requests[i],
                     recipe=self._command_lines(closing, bool(site or browser), last) if closing else ()))
                 continue
-            remembered = ""
-            follow, is_unplaced, is_on_player = 0, False, playback.is_play_site(site, _SITES)
+            remembered, follow, is_unplaced, is_on_player = "", 0, False, playback.is_play_site(site, _SITES)
             domain = _DOMAIN.search(after) if intent in ("open", "want") else None
-            extra = self._clean(p, tok[vlen:]) if domain else []
-            if domain and len(extra) > domain.group(1).count(".") + 1:
+            if domain and len(self._clean(p, tok[vlen:])) > domain.group(1).count(".") + 1:
                 domain = None             # "open example.com in a new tab": more is asked than going there
             how = searchgrammar.sort_how(p, tok) if closed and intent not in ("search", "play") and not domain else ""
             ordered = site_sort_url(self._results_page(steps, site), how) if how else None
@@ -976,9 +974,11 @@ class Router:
             elif ordered:
                 # "show me the cheapest" where the way of ordering is known: the same results, by address
                 status, line = READY, f'open_url "{ordered}"'
+            elif intent in ("open", "want") and (typed := typed_address(after)):
+                status, line = (READY, f'open_url "{typed}"') if closed else (WAIT, None)
             elif domain and domain.group(1).lower().rsplit(".", 1)[-1] in _TLDS:
                 # "abrí example.com": an address needs no catalogue (and none of its words is a name to look up)
-                status, line = (READY, f'open_url "https://{domain.group(1).lower()}"') if (closed or soft) else (WAIT, None)
+                status, line = (READY, f'open_url "https://{domain.group(1).lower()}"') if (closed or (soft and not is_cut_short(text))) else (WAIT, None)
             elif intent in ("open", "want") and self._nth(p, tok[vlen:]):
                 # "abrí el primer video" is the first of what the page shows, not a site with a
                 # name that sounds like it ("prime video" is one letter away from "primer video").
