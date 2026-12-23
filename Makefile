@@ -59,6 +59,7 @@ site-check: ## Lint, generate types, typecheck and build the static site
 	npm --prefix site run lint
 	cd site && ./node_modules/.bin/next typegen
 	npm --prefix site run typecheck
+	npm --prefix site test
 	npm --prefix site run build
 
 dmg-plan: ## Print the disk image build plan without signing

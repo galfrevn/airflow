@@ -1,4 +1,4 @@
-import { RELEASES_URL, REPO_URL } from "@/lib/links";
+import { RELEASES_URL, REPO_URL } from "./links.ts";
 
 const REPOSITORY_API = "https://api.github.com/repos/galfrevn/airflow";
 const TIMEOUT_IN_MILLISECONDS = 4000;
