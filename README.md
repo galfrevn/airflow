@@ -18,8 +18,8 @@ Airflow is an open-source, multilingual voice agent that drives a Mac. It can st
 you speak. Most everyday commands run on your Mac with no model. For longer tasks you can connect a
 planner: a cloud account or a server of your own.
 
-It needs macOS 14 or later on Apple Silicon, and today it runs from this folder: there is no app to
-download yet.
+It needs macOS 14 or later on Apple Silicon. [Download the app](#install-it) or
+[try it without touching your computer](#try-it-without-touching-your-computer).
 
 <!-- LAUNCH VIDEO: put the link or the picture of the video on the next line. -->
 
@@ -96,9 +96,6 @@ If it can’t verify the same button in the expected window, it skips the click.
 
 ## Setup
 
-The [core](documentation/PORTING.md) is tested on Linux, Windows and macOS.
-Live desktop control currently requires macOS 14 or later on Apple Silicon.
-
 ### Install it
 
 Download the signed app from the [latest release](https://github.com/galfrevn/airflow/releases/latest) and drag
@@ -170,43 +167,17 @@ your own Mac. Review [privacy and permissions](documentation/PRIVACY.md) before
 
 <br>
 
-## Numbers
-
-Measured by us on one MacBook Pro with an M3 Pro, on 22 and 23 December 2026.
-
-| What | Result | How it was measured |
-| --- | --- | --- |
-| A public benchmark of 15 live tasks, four full passes | 8, 6, 8 and 10 of 15 | On the real screen, one try per task. The web pages were planned with the strongest model, **which is not the default**. The code changed between passes. |
-| Everyday commands with no model | 50 of 62 right in Spanish, 52 of 62 in English | Commands the rules were not written for, over **made-up screens**. A rule also acted on at most 3 of 25 Spanish sentences that were not meant for it, and on none of 25 in English. |
-| From the last word to the first change on the screen | 0.31 s in the middle case, 0.21 to 0.95 s | Ten commands in one run on the real screen, fed as text: the microphone and the speech model are **not** in the number |
-| One turn of a cloud planner, from a quick model to the strongest | 79% to 98% right, first line in 0.7 to 1.9 s, US$0.002 to US$0.025 | 66 recorded turns, sent again to each model |
-| Steering, placing and aiming | Over 99% of the targets reached, 4,737 of 4,745 pieces placed, 34 of 36 boards cleared | **Simulated** |
-
-The average of the four passes is 8 of 15. The best one is not what to expect: 15 tasks are few,
-some abilities were built while working on these same tasks, and it is not an entry on the
-benchmark’s site. The web pages ran on what **Priority** set to **Precision** gives you; one pass of
-those ten on the balanced model solved 3.
-[Every pass, task by task](documentation/BENCHMARKS.md#fifteen-live-tasks), has its time and its
-cost, with the runs that went worse.
-
-You can repeat the second row in about a minute, with no models, network or control of your
-computer:
-
-```sh
-.venv/bin/python -m benchmark.instant --part heldout --failures
-```
-
-<br>
-
 ## Limits
 
-- **Long tasks can fail.** The same request can work once and not the next time.
+- **Long tasks can fail.** The same request can work once and not the next time. The
+  [benchmarks](documentation/BENCHMARKS.md) show how often, with the runs that went worse.
 - **Long tasks can cost dollars.** The ten web tasks of a pass cost about US$16 with the strongest
   model. One request stops at US$10 unless you change it in **Settings > Behavior**. See
   [which model runs and what it costs](documentation/INTELLIGENCE.md#which-model-runs-and-what-it-costs).
 - **Pictures are sent as they are.** A cloud planner that reads pictures gets the window in front on
   every turn. You can turn that off in **Settings > Screen**.
-- **Only macOS for now.** Nothing controls a Windows or Linux desktop yet.
+- **Only macOS for now.** The [core](documentation/PORTING.md) is tested on Linux and Windows too, but
+  nothing controls their desktops yet.
 
 <br>
 
