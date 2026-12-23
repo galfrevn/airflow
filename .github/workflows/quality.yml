@@ -61,6 +61,9 @@ jobs:
         run: python3 tools/checks/links.py
       - name: Check source sizes
         run: python3 tools/checks/sizes.py
+      - name: Check cached site files keep their name
+        if: github.event_name == 'pull_request'
+        run: python3 tools/checks/assets.py HEAD^1
       - name: Check whitespace in pull requests
         if: github.event_name == 'pull_request'
         run: git diff --check HEAD^1 HEAD

@@ -67,10 +67,11 @@ when looking is enabled, a screenshot. See [PRIVACY.md](PRIVACY.md) for details.
   1.1: `clients/macos/Resources/Fonts/Figtree-Variable.ttf`, notice at
   `clients/macos/Resources/Fonts/Figtree-OFL.txt`, and
   `media/onboarding/assets/fonts/Figtree-Variable.ttf`, notice at
-  `media/onboarding/assets/fonts/Figtree-OFL.txt`, and `site/public/fonts/figtree.ttf`, notice at
-  `site/public/fonts/Figtree-OFL.txt`. <https://github.com/erikdkennedy/figtree>
-- EB Garamond (subset), Copyright 2017 The EB Garamond Project Authors, under the SIL Open Font
-  License 1.1: `site/public/fonts/eb-garamond.woff2`, notice at
+  `media/onboarding/assets/fonts/Figtree-OFL.txt`, and `site/public/fonts/figtree.woff2` (the same
+  font, repacked as WOFF2), notice at `site/public/fonts/Figtree-OFL.txt`. <https://github.com/erikdkennedy/figtree>
+- EB Garamond (variable, the Latin set: Basic Latin, Latin-1 Supplement and Latin Extended-A, with
+  the curly quotes, dashes and arrows), Copyright 2017 The EB Garamond Project Authors, under the
+  SIL Open Font License 1.1: `site/public/fonts/eb-garamond-latin.woff2`, notice at
   `site/public/fonts/EBGaramond-OFL.txt`. <https://github.com/octaviopardo/EBGaramond12>
 
 ## Libraries in the macOS client

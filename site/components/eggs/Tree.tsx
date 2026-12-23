@@ -23,7 +23,7 @@ export function Tree({ label }: { label: string }) {
   return (
     <button type="button" className="tree" data-part="tree" aria-label={label} onClick={(event) => setLeaves([...leaves.slice(-LEAVES), ...shake(event.timeStamp)])}>
       {/* eslint-disable-next-line @next/next/no-img-element -- the static export has no image optimizer */}
-      <img src="/sky/tree.webp" alt="" draggable={false} />
+      <img src="/sky/tree.webp" alt="" width={1042} height={724} draggable={false} />
       {leaves.map((leaf) => <i key={leaf.id} className="leaf" style={leaf.style} />)}
     </button>
   );
