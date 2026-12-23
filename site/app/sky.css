@@ -60,6 +60,11 @@ h1, h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.015em; 
 .nav-links > a:first-child:is(:hover, [aria-current]) { opacity: 1; text-decoration: underline; text-underline-offset: 6px; }
 .stars { --foreground: currentColor; --text-3xl: 14px; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 13px 0 11px; border-radius: 99px; background: rgb(255 255 255 / 0.14); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22); transition: background 0.2s; }
 .stars:hover { background: rgb(255 255 255 / 0.24); }
+.appearance { display: inline-grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; color: inherit; cursor: pointer; background: rgb(255 255 255 / 0.14); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22); transition: background 0.2s; }
+.appearance:hover { background: rgb(255 255 255 / 0.24); }
+.appearance:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.appearance-moon, :root[data-theme="dark"] .appearance-sun { display: none; }
+:root[data-theme="dark"] .appearance-moon { display: block; }
 .stars svg + svg { margin-left: 5px; color: #ffd27a; }
 
 /* hero */
@@ -173,6 +178,7 @@ h1, h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.015em; 
   .show-stage { max-width: 380px; width: 100%; margin: 0 auto; }
 }
 @media (max-width: 560px) {
+  .nav-links { gap: 8px; }
   .features { margin: 0 -8px; }
   .feature { grid-template-columns: 74px minmax(0, 1fr); gap: 12px; padding: 8px 12px; }
   .feature .solid { width: 74px; height: 74px; }
@@ -182,6 +188,14 @@ h1, h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.015em; 
   .drift-far { display: none; }
   .tower { width: 460px; right: -170px; bottom: 60px; }
   .mascot { width: 100px; left: -14px; top: -66px; }
+}
+@media (max-width: 400px) {
+  .brand { gap: 6px; font-size: 16px; }
+  .brand-cloud { width: 25px; }
+  .nav-links { gap: 6px; font-size: 13px; }
+  .stars { gap: 4px; padding: 0 9px 0 8px; }
+  .stars svg:first-child { display: none; }
+  .stars svg + svg { margin-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

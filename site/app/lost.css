@@ -1,0 +1,6 @@
+.lost { min-height: 100svh; display: flex; flex-direction: column; }
+.lost .pitch { flex: 1; justify-content: center; padding-bottom: clamp(120px, 16vw, 240px); }
+.lost-cloud { width: clamp(120px, 18vw, 220px); height: auto; margin-bottom: 18px; filter: drop-shadow(0 24px 28px rgb(5 40 74 / 0.3)); animation: float 7s ease-in-out infinite; }
+.lost-links { margin-top: 22px; animation: arrive 1s 0.16s var(--soft) both; }
+.lost-link { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 99px; background: rgb(255 255 255 / 0.12); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.24); font-size: 14px; font-weight: 500; transition: background 0.2s; }
+.lost-link:hover { background: rgb(255 255 255 / 0.24); }

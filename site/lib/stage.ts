@@ -1,5 +1,6 @@
 "use client";
 
+import { choose, readChoice } from "@/lib/appearance";
 import type { Color, Command, Part } from "@/lib/commands";
 import type { Lang } from "@/lib/copy";
 import { fall } from "@/lib/fall";
@@ -48,10 +49,9 @@ function paint(color: Color): Undo {
 }
 
 function theme(dark: boolean): Undo {
-  const before = root().dataset.theme;
-  if (dark) root().dataset.theme = "dark";
-  else delete root().dataset.theme;
-  return () => (before ? (root().dataset.theme = before) : delete root().dataset.theme);
+  const before = readChoice();
+  choose(dark ? "dark" : "light");
+  return () => choose(before);
 }
 
 function setHidden(element: HTMLElement, hidden: boolean): void {

@@ -1,3 +1,4 @@
+import { Appearance } from "@/components/Appearance";
 import { Cloud } from "@/components/Cloud";
 import { Stars } from "@/components/Stars";
 import type { Lang } from "@/lib/copy";
@@ -18,6 +19,7 @@ export async function Nav({ words, lang, route }: { words: NavWords; lang: Lang;
       <span className="nav-links">
         <a href={pathOf("benchmarks", lang)} aria-current={route === "benchmarks" ? "page" : undefined}>{words.benchmarks}</a>
         <Stars count={stars} label={words.stars} />
+        <Appearance label={words.appearance} />
       </span>
     </nav>
   );

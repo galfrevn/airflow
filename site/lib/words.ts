@@ -25,7 +25,7 @@ export type ShowWords = {
   gone: { line: string; back: string };
 };
 export type DownloadWords = { mac: string; requires: string; soon: string };
-export type NavWords = { benchmarks: string; stars: string };
+export type NavWords = { benchmarks: string; stars: string; appearance: string };
 type Stop = { label: string; meta: string; detail: string };
 export type FocusWords = {
   title: [string, string];
@@ -59,7 +59,7 @@ const en: Words = {
   eggs: { cloud: "Change the weather", moon: "Bring the day back", tree: "Shake the tree" },
   headline: ["You speak.", "Your computer does."],
   summary: "An open source voice agent for the Mac. It can start before you finish the sentence.",
-  nav: { benchmarks: "Benchmarks", stars: "stars" },
+  nav: { benchmarks: "Benchmarks", stars: "stars", appearance: "Dark mode" },
   download: { mac: "Download for macOS", requires: "macOS 14 or later, Apple silicon", soon: "soon" },
   talk: { title: "Talk to this page", body: "Hold the key and ask for a change." },
   features: [
@@ -126,7 +126,7 @@ const es: Words = {
   eggs: { cloud: "Cambiar el clima", moon: "Que vuelva el día", tree: "Sacudir el árbol" },
   headline: ["Vos hablás.", "Tu computadora lo hace."],
   summary: "Un agente de voz de código abierto para la Mac. Puede empezar antes de que termines la frase.",
-  nav: { benchmarks: "Benchmarks", stars: "estrellas" },
+  nav: { benchmarks: "Benchmarks", stars: "estrellas", appearance: "Modo oscuro" },
   download: { mac: "Descargar para macOS", requires: "macOS 14 o posterior, Apple silicon", soon: "pronto" },
   talk: { title: "Hablale a esta página", body: "Mantené la tecla y pedile un cambio." },
   features: [
