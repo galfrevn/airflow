@@ -20,7 +20,6 @@ export const metadata: Metadata = {
     url: "./",
     title: "Airflow: drive your computer by voice",
     description: "You speak. Your computer does. An open-source voice agent for the Mac that can start before you finish the sentence.",
-    images: [{ url: "/share.png", width: 1200, height: 630, alt: "Airflow. You speak. Your computer does. An orange cloud in a blue sky." }],
     locale: "en_US",
     type: "website",
   },

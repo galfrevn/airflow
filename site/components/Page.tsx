@@ -11,14 +11,19 @@ import { Nav } from "@/components/Nav";
 import { Painted } from "@/components/Painted";
 import { Prompt } from "@/components/Prompt";
 import { Screen } from "@/components/Screen";
+import { Structured } from "@/components/Structured";
 import { Show } from "@/components/show/Show";
 import { COPY, type Lang } from "@/lib/copy";
+import { readVersion } from "@/lib/github";
+import { describeApplication } from "@/lib/structured";
 import { WORDS } from "@/lib/words";
 
-export function Page({ lang }: { lang: Lang }) {
+export async function Page({ lang }: { lang: Lang }) {
   const words = WORDS[lang];
+  const version = await readVersion();
   return (
     <div className="sheet">
+      <Structured data={describeApplication(lang, version)} />
       <Ink />
       <Builder done={words.build.done} />
       <header className="hero">

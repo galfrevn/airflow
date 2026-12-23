@@ -20,7 +20,6 @@ export const metadata: Metadata = {
     url: "./",
     title: "Airflow: manejá tu computadora con la voz",
     description: "Vos hablás. Tu computadora lo hace. Un agente de voz de código abierto para la Mac, que puede empezar antes de que termines la frase.",
-    images: [{ url: "/share.png", width: 1200, height: 630, alt: "Airflow. Una nube naranja en un cielo celeste, con la frase en inglés: You speak. Your computer does." }],
     locale: "es_AR",
     type: "website",
   },
