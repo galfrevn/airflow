@@ -63,6 +63,9 @@ when looking is enabled, a screenshot. See [PRIVACY.md](PRIVACY.md) for details.
 
 ## Fonts
 
+- EB Garamond (regular weight, for the share pictures of the site), Copyright 2017 The EB Garamond
+  Project Authors, under the SIL Open Font License 1.1: `site/lib/share/eb-garamond.ttf`, notice at
+  `site/lib/share/EBGaramond-OFL.txt`. <https://github.com/octaviopardo/EBGaramond12>
 - Figtree (variable), Copyright 2022 The Figtree Project Authors, under the SIL Open Font License
   1.1: `clients/macos/Resources/Fonts/Figtree-Variable.ttf`, notice at
   `clients/macos/Resources/Fonts/Figtree-OFL.txt`, and
