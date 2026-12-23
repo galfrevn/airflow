@@ -6,9 +6,8 @@ from collections.abc import Sequence
 from benchmark.challenges.desktop import fixtures
 from runtime.actions import ParseError, parse_line
 from runtime.fast import READY, Router, Step
-from runtime.lang import fold
+from runtime.lang import available, fold
 
-LANGUAGES = ("en", "es")
 FIXTURE_ROOT = "/fixture"
 FIXTURE_FOLDERS_PREFIX = f"{FIXTURE_ROOT}/folders/"
 FIXTURE_BROWSER = "safari"
@@ -20,7 +19,7 @@ def _fixture_apps(language: str) -> dict[str, str]:
     """Map folded fixture application names to fictional bundle paths."""
     catalogue = fixtures()
     apps = {fold(str(name)): f"{FIXTURE_ROOT}/{name}.app" for name in catalogue["apps"]}
-    localized = catalogue[language]["apps"]
+    localized = catalogue.get(language, {}).get("apps", {})
     apps.update({fold(str(label)): f"{FIXTURE_ROOT}/{name}.app" for label, name in localized.items()})
 
     return apps
@@ -46,12 +45,12 @@ def build_router(language: str) -> Router:
     """Return a router backed only by fixture browser, applications and folders.
 
     Args:
-        language: Language code of the command, en or es.
+        language: Code of an installed language pack.
 
     Returns:
         A local router with every operating system lookup replaced by a fake.
     """
-    if language not in LANGUAGES:
+    if language not in available():
         raise ValueError(f"unsupported language: {language}")
 
     apps = _fixture_apps(language)
@@ -108,7 +107,7 @@ def _parse_arguments(argv: Sequence[str] | None) -> argparse.Namespace:
         prog="python -m tools.checks.demo",
         description="Show a simulated offline routing outcome for one text command.",
     )
-    parser.add_argument("--lang", required=True, choices=LANGUAGES, help="command language")
+    parser.add_argument("--lang", required=True, choices=available(), help="command language")
     parser.add_argument("command", help="one text command to route offline")
     arguments = parser.parse_args(argv)
     if not arguments.command.strip():
