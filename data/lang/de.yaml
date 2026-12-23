@@ -104,7 +104,8 @@ fast:
     karten: Maps
     einstellungen: System Settings
   account_words: *account_labels
-  action_descriptions: {open_app: 'Öffne {name}', press: 'Drücke „{label}“', type: Tippe, key: Drücke Tasten,
+  action_descriptions: {screen: "Bildschirm",
+      open_app: 'Öffne {name}', press: 'Drücke „{label}“', type: Tippe, key: Drücke Tasten,
     open_url: 'Öffne {host}', open_path: 'Öffne {name}', draw: 'Zeige auf „{label}“', note: Schreibe eine
       Notiz, erase: Lösche die Markierungen, scroll: Scrolle, drag: Ziehe, copy: Kopiere, copy_page: Kopiere
       die Seite, paste: Füge ein, select: Wähle alles aus, back: Gehe zurück, forward: Gehe vorwärts, tab: Bearbeite

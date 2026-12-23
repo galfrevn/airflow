@@ -8,6 +8,7 @@ from . import environment, hitcheck, privacy
 from . import target as command_target
 from .result import Result, STALE, STOPPED
 from .snapshot import Element, Snapshot
+from .surface import is_own_label
 
 LABEL_LIMIT = 40
 DEFAULT_POINTER_MS = 180
@@ -102,7 +103,8 @@ class Cursor:
 
     def _emit(self, frame: Sequence[float], label: str) -> None:
         if self.overlay is not None:
-            self.overlay.ring(list(frame), (label or "")[:LABEL_LIMIT])
+            shown = "" if is_own_label(label or "") else label or ""
+            self.overlay.ring(list(frame), shown[:LABEL_LIMIT])
 
     def _glide(self, frame: Sequence[float]) -> bool:
         configuration = self._configuration()

@@ -97,7 +97,8 @@ fast:
     kartat: Maps
     asetukset: System Settings
   account_words: *account_labels
-  action_descriptions: {open_app: 'Avataan {name}', press: 'Painetaan “{label}”', type: Kirjoitetaan, key: Painetaan
+  action_descriptions: {screen: "näyttö",
+      open_app: 'Avataan {name}', press: 'Painetaan “{label}”', type: Kirjoitetaan, key: Painetaan
       näppäimiä, open_url: 'Avataan {host}', open_path: 'Avataan {name}', draw: 'Osoitetaan “{label}”',
     note: Kirjoitetaan muistiinpanoa, erase: Tyhjennetään merkinnät, scroll: Vieritetään, drag: Vedetään,
     copy: Kopioidaan, copy_page: Kopioidaan sivu, paste: Liitetään, select: Valitaan kaikki, back: Palataan

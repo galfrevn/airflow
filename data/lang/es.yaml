@@ -177,6 +177,7 @@ fast:
             por clave de, es clave, resulta clave, parece clave, fue clave, era clave]
   # One short sentence per verb, for what the client shows while the step runs.
   action_descriptions:
+    screen: "la pantalla"
     open_app: "Abriendo {name}"
     press: "Apretando «{label}»"
     type: "Escribiendo"

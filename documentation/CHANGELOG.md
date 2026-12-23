@@ -10,6 +10,7 @@ All notable changes to Airflow are documented in this file. The format is based 
 - Always listening works in a room that is never quiet: a sentence also ends when no new word was heard for 1.2 seconds
   (`data/fast.yaml: listening.stalled_words_ms`), and the noise of the room is learned while it lasts. Turning it off in
   the middle of a sentence drops that sentence without an error.
+- The size of a picture that only the planner needs ("the whole window 1440 wide 900 high") is no longer shown to the person.
 
 ## [0.2.1] - 2026-12-23
 

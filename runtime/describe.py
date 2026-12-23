@@ -8,7 +8,9 @@ from . import lang as L
 from .actions import Action, parse_line
 from .files.words import VERBS as FILE_VERBS
 from .safety import Risk
+from .surface import is_own_label
 
+SCREEN_KEY = "screen"          # what a client calls a place that has no name of its own
 _PLACEHOLDER = re.compile(r"\{(\w+)\}")
 
 
@@ -24,7 +26,8 @@ def description(action: Action, lang: str, label: str = "") -> str | None:
     template = templates.get(action.verb)
     if not isinstance(template, str) or not template:
         return None
-    values = {"name": _name(action), "host": _host(action.text), "label": " ".join((label or "").split())}
+    shown = templates.get(SCREEN_KEY) if is_own_label(label or "") else label
+    values = {"name": _name(action), "host": _host(action.text), "label": " ".join((shown or "").split())}
     if any(not values.get(name) for name in _PLACEHOLDER.findall(template)):
         return None
     return template.format(**values)

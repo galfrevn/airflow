@@ -96,7 +96,8 @@ fast:
     mapy: Maps
     ustawienia: System Settings
   account_words: *account_labels
-  action_descriptions: {open_app: 'Otwieranie {name}', press: 'Naciskanie „{label}”', type: Pisanie, key: Naciskanie
+  action_descriptions: {screen: "ekran",
+      open_app: 'Otwieranie {name}', press: 'Naciskanie „{label}”', type: Pisanie, key: Naciskanie
       klawiszy, open_url: 'Otwieranie {host}', open_path: 'Otwieranie {name}', draw: 'Wskazywanie „{label}”',
     note: Pisanie notatki, erase: Usuwanie śladów, scroll: Przewijanie, drag: Przeciąganie, copy: Kopiowanie,
     copy_page: Kopiowanie strony, paste: Wklejanie, select: Zaznaczanie wszystkiego, back: Cofanie, forward: Przechodzenie

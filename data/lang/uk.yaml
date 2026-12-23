@@ -106,7 +106,8 @@ fast:
     карти: Maps
     налаштування: System Settings
   account_words: *account_labels
-  action_descriptions: {open_app: 'Відкриваю {name}', press: 'Натискаю «{label}»', type: Друкую, key: Натискаю
+  action_descriptions: {screen: "екран",
+      open_app: 'Відкриваю {name}', press: 'Натискаю «{label}»', type: Друкую, key: Натискаю
       клавіші, open_url: 'Відкриваю {host}', open_path: 'Відкриваю {name}', draw: 'Показую на «{label}»',
     note: Записую нотатку, erase: Очищаю позначки, scroll: Прокручую, drag: Перетягую, copy: Копіюю, copy_page: Копіюю
       сторінку, paste: Вставляю, select: Виділяю все, back: Повертаюся назад, forward: Переходжу вперед,

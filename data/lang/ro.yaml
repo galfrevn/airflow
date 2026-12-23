@@ -100,7 +100,8 @@ fast:
     hărți: Maps
     setări: System Settings
   account_words: *account_labels
-  action_descriptions: {open_app: 'Deschid {name}', press: 'Apăs „{label}”', type: Scriu, key: Apăs taste,
+  action_descriptions: {screen: "ecranul",
+      open_app: 'Deschid {name}', press: 'Apăs „{label}”', type: Scriu, key: Apăs taste,
     open_url: 'Deschid {host}', open_path: 'Deschid {name}', draw: 'Indic spre „{label}”', note: Scriu o
       notă, erase: Șterg marcajele, scroll: Derulez, drag: Trag, copy: Copiez, copy_page: Copiez pagina,
     paste: Lipesc, select: Selectez tot, back: Merg înapoi, forward: Merg înainte, tab: Gestionez fila,

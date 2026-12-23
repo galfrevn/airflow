@@ -98,7 +98,8 @@ fast:
     mapep: Maps
     impostazzjonijiet: System Settings
   account_words: *account_labels
-  action_descriptions: {open_app: 'Qed niftaħ {name}', press: 'Qed nagħfas “{label}”', type: Qed nittajpja,
+  action_descriptions: {screen: "l-iskrin",
+      open_app: 'Qed niftaħ {name}', press: 'Qed nagħfas “{label}”', type: Qed nittajpja,
     key: Qed nagħfas it-tasti, open_url: 'Qed niftaħ {host}', open_path: 'Qed niftaħ {name}', draw: 'Qed
       nuri “{label}”', note: Qed nikteb nota, erase: Qed nħassar il-marki, scroll: Qed niskrollja, drag: Qed
       nkaxkar, copy: Qed nikkopja, copy_page: Qed nikkopja l-paġna, paste: Qed npejstja, select: Qed nagħżel

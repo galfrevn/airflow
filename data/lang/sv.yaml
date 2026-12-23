@@ -94,7 +94,8 @@ fast:
     kartor: Maps
     inställningar: System Settings
   account_words: *account_labels
-  action_descriptions: {open_app: 'Öppnar {name}', press: 'Trycker på “{label}”', type: Skriver, key: Trycker
+  action_descriptions: {screen: "skärmen",
+      open_app: 'Öppnar {name}', press: 'Trycker på “{label}”', type: Skriver, key: Trycker
       på tangenter, open_url: 'Öppnar {host}', open_path: 'Öppnar {name}', draw: 'Pekar på “{label}”', note: Skriver
       en anteckning, erase: Rensar markeringarna, scroll: Rullar, drag: Drar, copy: Kopierar, copy_page: Kopierar
       sidan, paste: Klistrar in, select: Markerar allt, back: Går tillbaka, forward: Går framåt, tab: Hanterar

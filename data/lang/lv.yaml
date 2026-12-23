@@ -101,7 +101,8 @@ fast:
     kartes: Maps
     iestatījumi: System Settings
   account_words: *account_labels
-  action_descriptions: {open_app: 'Atveru {name}', press: 'Nospiežu “{label}”', type: Rakstu, key: Nospiežu
+  action_descriptions: {screen: "ekrāns",
+      open_app: 'Atveru {name}', press: 'Nospiežu “{label}”', type: Rakstu, key: Nospiežu
       taustiņus, open_url: 'Atveru {host}', open_path: 'Atveru {name}', draw: 'Rādu uz “{label}”', note: Rakstu
       piezīmi, erase: Notīru atzīmes, scroll: Ritinu, drag: Velku, copy: Kopēju, copy_page: Kopēju lapu,
     paste: Ielīmēju, select: Atlasu visu, back: Eju atpakaļ, forward: Eju uz priekšu, tab: Kārtoju cilni,

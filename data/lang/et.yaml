@@ -94,7 +94,8 @@ fast:
     kaardid: Maps
     seaded: System Settings
   account_words: *account_labels
-  action_descriptions: {open_app: 'Avan {name}', press: 'Vajutan “{label}”', type: Trükin, key: Vajutan
+  action_descriptions: {screen: "ekraan",
+      open_app: 'Avan {name}', press: 'Vajutan “{label}”', type: Trükin, key: Vajutan
       klahve, open_url: 'Avan {host}', open_path: 'Avan {name}', draw: 'Näitan “{label}”', note: Kirjutan
       märkme, erase: Kustutan märgised, scroll: Kerin, drag: Lohistan, copy: Kopeerin, copy_page: Kopeerin
       lehe, paste: Kleebin, select: Valin kõik, back: Lähen tagasi, forward: Lähen edasi, tab: Tegelen vahekaardiga,

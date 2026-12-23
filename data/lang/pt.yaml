@@ -109,7 +109,8 @@ fast:
     mapas: Maps
     configurações: System Settings
   account_words: *account_labels
-  action_descriptions: {open_app: 'Abrindo {name}', press: 'Pressionando “{label}”', type: Digitando, key: Pressionando
+  action_descriptions: {screen: "a tela",
+      open_app: 'Abrindo {name}', press: 'Pressionando “{label}”', type: Digitando, key: Pressionando
       teclas, open_url: 'Abrindo {host}', open_path: 'Abrindo {name}', draw: 'Apontando para “{label}”',
     note: Escrevendo uma nota, erase: Limpando as marcas, scroll: Rolando, drag: Arrastando, copy: Copiando,
     copy_page: Copiando a página, paste: Colando, select: Selecionando tudo, back: Voltando, forward: Avançando,

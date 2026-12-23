@@ -100,7 +100,8 @@ fast:
     žemėlapiai: Maps
     nustatymai: System Settings
   account_words: *account_labels
-  action_descriptions: {open_app: 'Atidaroma {name}', press: 'Spaudžiama “{label}”', type: Rašoma, key: Spaudžiami
+  action_descriptions: {screen: "ekranas",
+      open_app: 'Atidaroma {name}', press: 'Spaudžiama “{label}”', type: Rašoma, key: Spaudžiami
       klavišai, open_url: 'Atidaroma {host}', open_path: 'Atidaroma {name}', draw: 'Nurodoma į “{label}”',
     note: Rašoma pastaba, erase: Išvalomi žymėjimai, scroll: Slenkama, drag: Tempiama, copy: Kopijuojama,
     copy_page: Kopijuojamas puslapis, paste: Įklijuojama, select: Žymima viskas, back: Grįžtama atgal, forward: Einama

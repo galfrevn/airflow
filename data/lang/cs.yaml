@@ -100,7 +100,8 @@ fast:
     mapy: Maps
     nastavení: System Settings
   account_words: *account_labels
-  action_descriptions: {open_app: 'Otevírám {name}', press: 'Mačkám “{label}”', type: Píšu, key: Mačkám
+  action_descriptions: {screen: "obrazovka",
+      open_app: 'Otevírám {name}', press: 'Mačkám “{label}”', type: Píšu, key: Mačkám
       klávesy, open_url: 'Otevírám {host}', open_path: 'Otevírám {name}', draw: 'Ukazuji na “{label}”',
     note: Píšu poznámku, erase: Mažu značky, scroll: Posouvám, drag: Přetahuji, copy: Kopíruji, copy_page: Kopíruji
       stránku, paste: Vkládám, select: Vybírám vše, back: Vracím se zpět, forward: Jdu vpřed, tab: Pracuji

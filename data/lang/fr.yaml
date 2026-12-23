@@ -102,7 +102,8 @@ fast:
     plans: Maps
     réglages: System Settings
   account_words: *account_labels
-  action_descriptions: {open_app: 'Ouverture de {name}', press: 'Appui sur « {label} »', type: Saisie, key: Appui
+  action_descriptions: {screen: "l'écran",
+      open_app: 'Ouverture de {name}', press: 'Appui sur « {label} »', type: Saisie, key: Appui
       sur les touches, open_url: 'Ouverture de {host}', open_path: 'Ouverture de {name}', draw: 'Pointage
       de « {label} »', note: Écriture d'une note, erase: Effacement des marques, scroll: Défilement, drag: Glissement,
     copy: Copie, copy_page: Copie de la page, paste: Collage, select: Sélection de tout, back: Retour en

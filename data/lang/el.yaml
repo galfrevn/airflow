@@ -99,7 +99,8 @@ fast:
     χάρτες: Maps
     ρυθμίσεις: System Settings
   account_words: *account_labels
-  action_descriptions: {open_app: 'Ανοίγω {name}', press: 'Πατάω “{label}”', type: Πληκτρολογώ, key: Πατάω
+  action_descriptions: {screen: "οθόνη",
+      open_app: 'Ανοίγω {name}', press: 'Πατάω “{label}”', type: Πληκτρολογώ, key: Πατάω
       πλήκτρα, open_url: 'Ανοίγω {host}', open_path: 'Ανοίγω {name}', draw: 'Δείχνω “{label}”', note: Γράφω
       σημείωση, erase: Καθαρίζω τα σημάδια, scroll: Κάνω κύλιση, drag: Σύρω, copy: Αντιγράφω, copy_page: Αντιγράφω
       τη σελίδα, paste: Επικολλώ, select: Επιλέγω όλα, back: Πηγαίνω πίσω, forward: Πηγαίνω μπροστά, tab: Χειρίζομαι

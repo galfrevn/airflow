@@ -99,7 +99,8 @@ fast:
     mappe: Maps
     impostazioni: System Settings
   account_words: *account_labels
-  action_descriptions: {open_app: 'Apro {name}', press: 'Premo “{label}”', type: Scrivo, key: Premo i tasti,
+  action_descriptions: {screen: "lo schermo",
+      open_app: 'Apro {name}', press: 'Premo “{label}”', type: Scrivo, key: Premo i tasti,
     open_url: 'Apro {host}', open_path: 'Apro {name}', draw: 'Indico “{label}”', note: Scrivo una nota,
     erase: Cancello i segni, scroll: Scorro, drag: Trascino, copy: Copio, copy_page: Copio la pagina, paste: Incollо,
     select: Seleziono tutto, back: Torno indietro, forward: Vado avanti, tab: Gestisco la scheda, focus: 'Metto

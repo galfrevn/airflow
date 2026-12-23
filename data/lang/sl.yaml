@@ -97,7 +97,8 @@ fast:
     zemljevidi: Maps
     nastavitve: System Settings
   account_words: *account_labels
-  action_descriptions: {open_app: 'Odpiram {name}', press: 'Pritiskam “{label}”', type: Tipkam, key: Pritiskam
+  action_descriptions: {screen: "zaslon",
+      open_app: 'Odpiram {name}', press: 'Pritiskam “{label}”', type: Tipkam, key: Pritiskam
       tipke, open_url: 'Odpiram {host}', open_path: 'Odpiram {name}', draw: 'Kažem na “{label}”', note: Pišem
       zapisek, erase: Brišem oznake, scroll: Pomikam, drag: Vlečem, copy: Kopiram, copy_page: Kopiram stran,
     paste: Prilepim, select: Izbiram vse, back: Grem nazaj, forward: Grem naprej, tab: Upravljam zavihek,

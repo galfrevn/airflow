@@ -145,6 +145,7 @@ fast:
             token amount, token payment, token resistance]
   # One short sentence per verb, for what the client shows while the step runs.
   action_descriptions:
+    screen: "the screen"
     open_app: "Opening {name}"
     press: "Pressing “{label}”"
     type: "Typing"

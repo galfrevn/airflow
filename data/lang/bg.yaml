@@ -95,7 +95,8 @@ fast:
     карти: Maps
     настройки: System Settings
   account_words: *account_labels
-  action_descriptions: {open_app: 'Отварям {name}', press: 'Натискам „{label}“', type: Пиша, key: Натискам
+  action_descriptions: {screen: "екрана",
+      open_app: 'Отварям {name}', press: 'Натискам „{label}“', type: Пиша, key: Натискам
       клавиши, open_url: 'Отварям {host}', open_path: 'Отварям {name}', draw: 'Посочвам „{label}“', note: Записвам
       бележка, erase: Изчиствам маркировките, scroll: Превъртам, drag: Плъзгам, copy: Копирам, copy_page: Копирам
       страницата, paste: Поставям, select: Избирам всичко, back: Връщам се назад, forward: Отивам напред,

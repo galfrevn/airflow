@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from collections.abc import Callable
 from typing import TYPE_CHECKING
 
@@ -103,6 +104,14 @@ def surface_label(frame: list) -> str:
 def window_label(frame: list) -> str:
     """The same, for a whole window that is given to a planner as a picture."""
     return f"the whole window {round(frame[2])} wide {round(frame[3])} high"
+
+
+_OWN_LABEL = re.compile(r"(?:drawing surface|the whole window) \d+ wide \d+ high")
+
+
+def is_own_label(label: str) -> bool:
+    """Whether a label is one Airflow wrote for a planner here, which means nothing to a person."""
+    return _OWN_LABEL.fullmatch(" ".join(label.split())) is not None
 
 
 def point_inside(frame: list, point: tuple[int, int]) -> tuple[float, float] | None:

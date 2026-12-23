@@ -107,7 +107,8 @@ fast:
     térképek: Maps
     rendszerbeállítások: System Settings
   account_words: *account_labels
-  action_descriptions: {open_app: 'Megnyitom: {name}', press: 'Megnyomom: „{label}”', type: Gépelés, key: Billentyűk
+  action_descriptions: {screen: "képernyő",
+      open_app: 'Megnyitom: {name}', press: 'Megnyomom: „{label}”', type: Gépelés, key: Billentyűk
       lenyomása, open_url: 'Megnyitom: {host}', open_path: 'Megnyitom: {name}', draw: 'Rámutatok: „{label}”',
     note: Jegyzetet írok, erase: Törlöm a jelöléseket, scroll: Görgetek, drag: Húzás, copy: Másolás, copy_page: Az
       oldal másolása, paste: Beillesztés, select: Minden kijelölése, back: Visszalépés, forward: Előrelépés,

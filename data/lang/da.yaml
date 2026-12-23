@@ -96,7 +96,8 @@ fast:
     kort: Maps
     indstillinger: System Settings
   account_words: *account_labels
-  action_descriptions: {open_app: 'Åbner {name}', press: 'Trykker på “{label}”', type: Skriver, key: Trykker
+  action_descriptions: {screen: "skærmen",
+      open_app: 'Åbner {name}', press: 'Trykker på “{label}”', type: Skriver, key: Trykker
       på taster, open_url: 'Åbner {host}', open_path: 'Åbner {name}', draw: 'Peger på “{label}”', note: Skriver
       en note, erase: Rydder markeringerne, scroll: Ruller, drag: Trækker, copy: Kopierer, copy_page: Kopierer
       siden, paste: Indsætter, select: Markerer alt, back: Går tilbage, forward: Går frem, tab: Håndterer

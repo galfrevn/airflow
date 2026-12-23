@@ -104,7 +104,8 @@ fast:
     kaarten: Maps
     instellingen: System Settings
   account_words: *account_labels
-  action_descriptions: {open_app: 'Openen {name}', press: 'Drukken op “{label}”', type: Typen, key: Toetsen
+  action_descriptions: {screen: "het scherm",
+      open_app: 'Openen {name}', press: 'Drukken op “{label}”', type: Typen, key: Toetsen
       indrukken, open_url: 'Openen {host}', open_path: 'Openen {name}', draw: 'Wijzen naar “{label}”', note: Een
       notitie schrijven, erase: De markeringen wissen, scroll: Scrollen, drag: Slepen, copy: Kopiëren, copy_page: De
       pagina kopiëren, paste: Plakken, select: Alles selecteren, back: Teruggaan, forward: Vooruitgaan,

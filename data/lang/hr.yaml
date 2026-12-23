@@ -100,7 +100,8 @@ fast:
     karte: Maps
     postavke: System Settings
   account_words: *account_labels
-  action_descriptions: {open_app: 'Otvaram {name}', press: 'Pritišćem „{label}“', type: Tipkam, key: Pritišćem
+  action_descriptions: {screen: "zaslon",
+      open_app: 'Otvaram {name}', press: 'Pritišćem „{label}“', type: Tipkam, key: Pritišćem
       tipke, open_url: 'Otvaram {host}', open_path: 'Otvaram {name}', draw: 'Pokazujem na „{label}“', note: Pišem
       bilješku, erase: Brišem oznake, scroll: Pomičem, drag: Povlačim, copy: Kopiram, copy_page: Kopiram
       stranicu, paste: Lijepim, select: Odabirem sve, back: Idem natrag, forward: Idem naprijed, tab: Upravljam
