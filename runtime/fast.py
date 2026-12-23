@@ -8,7 +8,7 @@ from dataclasses import dataclass
 
 import yaml
 
-from . import aboutsearch, apps, environment, negation, ownsearch, playback, quoted, references, routing
+from . import aboutsearch, apps, counted, environment, negation, ownsearch, playback, quoted, references, routing
 from . import appswitch, clausewords, commandwords, dictation, jotted, lang as L, searchgrammar, visible
 from .pack import (
     PackSource,
@@ -848,7 +848,7 @@ class Router:
             opened = self.parse(parts[0], code, final=True, site=site)
             return [*opened, Step(len(opened), "task", BRAIN, None, parts[1])]
         resolved, clauses = self._language_and_clauses(text, code)
-        steps = self._parse(text, resolved, final, quiet_ms, site, clauses=clauses, spoken=code)
+        steps = counted.parsed(self._parse, text, resolved, final, quiet_ms, site, clauses=clauses, spoken=code)
         return [self._repeating(step, resolved, site, final or step.index < len(steps) - 1) for step in steps]
 
     def _repeating(self, step: Step, code: str, site: str | None, closed: bool) -> Step:

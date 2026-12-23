@@ -7,6 +7,13 @@ All notable changes to Airflow are documented in this file. The format is based 
 
 ## [Unreleased]
 
+### Counted commands (2026-12-23)
+
+- "Scroll down three times", "press tab 3 times", "undo twice", "bajá tres veces" and "deshacé dos veces" run by rule
+  with no model, from 1 to 99 times, for scrolls, the arrow keys, Tab, undo and redo. A count the rules cannot read, zero,
+  a hundred or more, and any other key (Enter, Escape, Delete) go to the planner. A scroll that was heard before its
+  count only does what is left of it, so the count is never exceeded.
+
 ## [0.2.1] - 2026-12-23
 
 ### The first minutes (2026-12-23)

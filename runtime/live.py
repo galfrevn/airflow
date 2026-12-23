@@ -41,7 +41,7 @@ from .ready import has_content
 from .recall.references import has_marker
 from .progress.goals import direct_scroll_goal
 from .progress.traversal import Traversal, affirmative_condition
-from .reconcile import FiredClauses, reconcile
+from .reconcile import FiredClauses, settle
 from .repetition import HALTED, TOLD_TO_STOP, Repetition, pacing_from, repeat_until_told, summary_status
 from .revision import DRAFT_CLAUSE, SUPERSEDED, Revision, Ticket
 from .routing import Target, activity_like
@@ -1848,7 +1848,7 @@ class LiveCommand(LiveMemory, RecipeRunner, ResultNavigation, ScreenNavigation, 
 
     def _reconcile(self, steps) -> list[str]:
         """Compare what was acted on with the final transcript. Returns the misfires."""
-        decision = reconcile(steps, FiredClauses(self.fired, self.fired_text, self.acted))
+        decision = settle(steps, FiredClauses(self.fired, self.fired_text, self.acted))
 
         if decision.released_clause is not None:
             del self.fired[decision.released_clause]

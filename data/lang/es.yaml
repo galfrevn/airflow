@@ -565,6 +565,15 @@ fast:
   repetitions:
     units: [veces]
     endless: [seguí, sigue, seguir, una y otra vez, sin parar, repetidamente]
+  # How many times a short command is done ("bajá tres veces", "deshacé dos veces"): the numbers are
+  # identifier_numbers and the units repetitions.units, and this holds the words those lack (runtime/counted.py).
+  counting:
+    units: [vez]
+    adverbs: {}
+    numbers: {una: 1, once: 11, doce: 12, trece: 13, catorce: 14, quince: 15, dieciseis: 16, diecisiete: 17,
+              dieciocho: 18, diecinueve: 19, veintiuno: 21, veintiun: 21, veintiuna: 21, veintidos: 22, veintitres: 23,
+              veinticuatro: 24, veinticinco: 25, veintiseis: 26, veintisiete: 27, veintiocho: 28, veintinueve: 29}
+    joiners: [y]
   search_articles: [el, la, los, las, un, una, mi, mis]
   indefinite_articles: [un, una]
   definite_articles: [el, la, los, las]

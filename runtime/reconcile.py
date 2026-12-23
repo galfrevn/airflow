@@ -3,6 +3,7 @@ from __future__ import annotations
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 
+from .counted import remainder
 from .fast import Step
 from .lang import fold
 
@@ -21,6 +22,7 @@ class Reconciliation:
     misfires: tuple[str, ...]
     released_clause: int | None = None
     should_halt: bool = False
+    remainder: str = ""
 
 
 def reconcile(steps: Sequence[Step], fired_clauses: FiredClauses) -> Reconciliation:
@@ -31,7 +33,8 @@ def reconcile(steps: Sequence[Step], fired_clauses: FiredClauses) -> Reconciliat
         fired_clauses: Lines already fired, the words they answered and whether the brain acted.
 
     Returns:
-        The misfires and whether the latest clause is released or the command halts.
+        The misfires and whether the latest clause is released or the command halts. A counted line that
+        already ran in part is released with only what is left of it.
     """
     final = {step.index: step.outcome or _BRAIN_LINE for step in steps}
     words = {step.index: fold(step.text).split() for step in steps}
@@ -49,6 +52,10 @@ def reconcile(steps: Sequence[Step], fired_clauses: FiredClauses) -> Reconciliat
         if not changed:
             continue
 
+        left = remainder(line, final.get(index)) if index == latest else None
+        if left:
+            return Reconciliation((), released_clause=index, remainder=left)
+
         misfire = line if line != _BRAIN_LINE else f"{_BRAIN_LINE} {fired_clauses.texts[index]}"
         can_run_again = line != _BRAIN_LINE or not fired_clauses.acted.get(index, False)
         if can_run_again and index == latest and index in final:
@@ -56,3 +63,14 @@ def reconcile(steps: Sequence[Step], fired_clauses: FiredClauses) -> Reconciliat
         return Reconciliation((misfire,), should_halt=True)
 
     return Reconciliation(())
+
+
+def settle(steps: Sequence[Step], fired_clauses: FiredClauses) -> Reconciliation:
+    """Reconcile, and leave in the released clause only what is left of a count that already ran in part."""
+    decision = reconcile(steps, fired_clauses)
+
+    for step in steps:
+        if decision.remainder and step.index == decision.released_clause:
+            step.line = decision.remainder
+
+    return decision

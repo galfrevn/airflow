@@ -417,6 +417,13 @@ repeat:
   lines: ["scroll down", "scroll up", "key down", "key up", "key left", "key right", "key pagedown", "key pageup",
           "key volumeup", "key volumedown", "key next", "key previous", "key player.forward", "key player.backward"]
 
+# "Scroll down three times", "undo twice" (runtime/counted.py): a short command said with its count is done that many
+# times, from 1 to 99, with no model. Only these lines may be counted: nothing that sends, deletes, confirms, escapes
+# or presses a control. A count the pack cannot read, zero or above 99 goes to the planner.
+counted:
+  lines: ["scroll down", "scroll up", "scroll left", "scroll right", "key down", "key up", "key left", "key right",
+          "key tab", "key cmd+z", "key cmd+shift+z"]
+
 # Checking results with a fast model (runtime/judge). `enabled` false keeps every answer local.
 # `timeout_ms` bounds one request for all questions; past it the local judge answers. `model`
 # empty reuses the planner's own model, and a planner that sees only controls (cloud_sees: controls)

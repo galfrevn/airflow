@@ -495,6 +495,14 @@ fast:
   repetitions:
     units: [times]
     endless: [keep, over and over, again and again, repeatedly, non stop, nonstop]
+  # How many times a short command is done ("scroll down three times", "undo twice"): the numbers are
+  # identifier_numbers and the units repetitions.units, and this holds the words those lack (runtime/counted.py).
+  counting:
+    units: [time]
+    adverbs: {once: 1, twice: 2}
+    numbers: {eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17,
+              eighteen: 18, nineteen: 19}
+    joiners: []
   search_articles: [the, a, an, my]
   indefinite_articles: [a, an]
   definite_articles: [the]

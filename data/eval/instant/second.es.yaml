@@ -37,6 +37,7 @@ page:
     - ["seguí, seguí bajando", scroll down]
     - ["para arriba", scroll up]
     - ["bajá hasta el fondo", scroll bottom]
+    - ["bajá tres veces", scroll down x3]
     - ["llevame al principio de la página", scroll top]
   search:
     - ["googleá receta de ñoquis", 'open_url "https://www.google.com/search?q=receta de ñoquis"']
@@ -110,7 +111,6 @@ page:
     - "si el primero no tiene fotos abrí el segundo"
     - "tocá el botón de descargar"
     - "abrí los tres primeros resultados en pestañas nuevas"
-    - "bajá tres veces"
     - "buscame un vuelo a córdoba que salga menos de cien dólares"
     - "subí el brillo al setenta por ciento"
     - ["abrí spotify y armame una lista para correr", 'open_app "Spotify"', model]

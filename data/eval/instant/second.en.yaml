@@ -37,6 +37,7 @@ page:
     - ["move the page down a touch", scroll down]
     - ["scroll back up a bit", scroll up]
     - ["right to the bottom", scroll bottom]
+    - ["scroll down four times", scroll down x4]
     - ["back to the top please", scroll top]
   search:
     - ["google best pubs in leeds", 'open_url "https://www.google.com/search?q=best pubs in leeds"']
@@ -108,7 +109,6 @@ page:
     - "if the first link is broken try the second"
     - "click the download button"
     - "open the first two results side by side"
-    - "scroll down four times"
     - "find me a hotel in rome under a hundred quid"
     - "set the brightness to half"
     - ["open spotify and make me a playlist for running", 'open_app "Spotify"', model]

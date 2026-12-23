@@ -1,3 +1,5 @@
+import pytest
+
 from runtime.fast import BRAIN, READY, Step
 from runtime.live import LiveCommand
 from runtime.reconcile import FiredClauses, Reconciliation, reconcile
@@ -171,3 +173,51 @@ def test_halted_clause_stays_fired_and_the_whole_revision_changes() -> None:
     assert misfires == [NOTES] and command.fired == {0: NOTES, 1: NOTES}
     assert command.revision.changes == [None]
     assert command.halted == "the words changed after part of the command had been carried out"
+
+
+def test_a_scroll_that_ran_once_before_its_count_was_heard_only_runs_what_is_left() -> None:
+    steps = [_step(0, READY, "scroll down x3", "scroll down three times")]
+
+    result = reconcile(steps, _fired({0: "scroll down"}, {0: "scroll down"}))
+
+    assert result == Reconciliation((), released_clause=0, remainder="scroll down x2")
+
+
+def test_the_last_one_left_of_a_count_is_the_plain_line() -> None:
+    steps = [_step(0, READY, "scroll down x2", "scroll down twice")]
+
+    result = reconcile(steps, _fired({0: "scroll down"}, {0: "scroll down"}))
+
+    assert result.remainder == "scroll down"
+
+
+@pytest.mark.parametrize("fired,final", [
+    ("scroll down", "scroll up x3"),
+    ("scroll down x3", "scroll down x2"),
+    ("scroll down x2", "scroll down"),
+])
+def test_a_line_that_is_not_a_larger_count_of_the_same_line_is_a_misfire(fired: str, final: str) -> None:
+    steps = [_step(0, READY, final, "scroll")]
+
+    result = reconcile(steps, _fired({0: fired}, {0: "scroll"}))
+
+    assert result.remainder == ""
+    assert result.misfires == (fired,)
+
+
+def test_a_counted_clause_followed_by_a_fired_clause_halts() -> None:
+    steps = [_step(0, READY, "scroll down x3", "scroll down three times"), _step(1, READY, NOTES, "open notes")]
+
+    result = reconcile(steps, _fired({0: "scroll down", 1: NOTES}, {0: "scroll down", 1: "open notes"}))
+
+    assert result.remainder == "" and result.should_halt
+
+
+def test_the_released_clause_fires_only_the_remainder() -> None:
+    steps = [_step(0, READY, "scroll down x3", "scroll down three times")]
+    command = _command({0: "scroll down"}, {0: "scroll down"}, {})
+
+    misfires = command._reconcile(steps)
+
+    assert misfires == [] and command.fired == {}
+    assert steps[0].line == "scroll down x2"
