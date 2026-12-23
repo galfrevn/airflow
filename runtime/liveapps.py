@@ -1,8 +1,12 @@
 from __future__ import annotations
 
 import os
+from typing import TYPE_CHECKING
 
 from vendor.opendive.mac import tree as T
+
+if TYPE_CHECKING:
+    from vendor.opendive.mac.ax import AXBackend
 
 AX_INVALID_ELEMENT = -25202
 WINDOW_POLL_SECONDS = 0.05
@@ -58,7 +62,7 @@ def window_infos(on_screen: bool = False) -> list:
     return list(Quartz.CGWindowListCopyWindowInfo(option, Quartz.kCGNullWindowID) or [])
 
 
-def backend_of(reader):
+def backend_of(reader) -> AXBackend:
     """The accessibility backend under the reader's pinned-window wrapper, when there is one."""
     return getattr(reader.ax, "ax", reader.ax)
 

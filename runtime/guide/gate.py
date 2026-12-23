@@ -5,11 +5,15 @@ import inspect
 import os
 from collections.abc import Callable
 from functools import lru_cache
+from typing import TYPE_CHECKING
 
 from ..actions import Action
 from ..executor import FAILED, Result
 from ..lang import ROOT
 from . import policy
+
+if TYPE_CHECKING:
+    from ..providers.base import Brain
 
 GUIDE_MODE = "guide"
 
@@ -48,7 +52,7 @@ class Gate:
         setattr(self._executor, name, value)
 
 
-def wrap(executor):
+def wrap(executor) -> Gate:
     """The executor behind the guide gate, or the gate it already is."""
     return executor if isinstance(executor, Gate) else Gate(executor)
 
@@ -107,7 +111,7 @@ class GuideBrain:
         setattr(self._brain, name, value)
 
 
-def wrap_brain(brain, is_active: Callable[[], bool]):
+def wrap_brain(brain: Brain | None, is_active: Callable[[], bool]) -> Brain | GuideBrain | None:
     """The planner with the guide prompt as its system instructions, when it takes a system message."""
     if brain is None or isinstance(brain, GuideBrain) or not _takes_system(brain):
         return brain

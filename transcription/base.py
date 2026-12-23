@@ -11,6 +11,10 @@ An Update is the whole transcript so far, so a later update can correct an earli
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from runtime.hush import SpeechStream
 
 SR = 16000
 CHUNK = 1280          # 80 ms
@@ -34,5 +38,5 @@ class Backend:
     name = ""
     languages: tuple = ()
 
-    def stream(self):
+    def stream(self) -> SpeechStream:
         raise NotImplementedError

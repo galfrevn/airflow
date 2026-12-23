@@ -25,7 +25,7 @@ from __future__ import annotations
 import threading
 import time
 from collections import deque
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from types import ModuleType
 
@@ -113,7 +113,7 @@ class TakeoverWatcher(TapWatcher):
             self._armed = self._depth > 0
 
     @contextmanager
-    def acting(self):
+    def acting(self) -> Iterator[TakeoverWatcher]:
         """Arm the watcher for the block, and let go on the way out."""
         self.arm()
         try:
@@ -122,7 +122,7 @@ class TakeoverWatcher(TapWatcher):
             self.disarm()
 
     @contextmanager
-    def paused(self):
+    def paused(self) -> Iterator[TakeoverWatcher]:
         """Ignore physical input for the trusted confirmation dialog, keeping the tap installed.
 
         The user's click on Yes is an answer, not taking the Mac back; another input after the
@@ -145,7 +145,7 @@ class TakeoverWatcher(TapWatcher):
                     self._moves.clear()
 
     @contextmanager
-    def confirming(self):
+    def confirming(self) -> Iterator[TakeoverWatcher]:
         """The confirmation dialog is its own trusted state, separate from acting."""
         with self.paused():
             yield self

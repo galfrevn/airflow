@@ -27,6 +27,7 @@ ours from one of the user's and does not stop the agent with its own wheel.
 from __future__ import annotations
 
 from collections.abc import Callable
+from typing import Protocol
 
 from . import keys
 
@@ -65,6 +66,12 @@ def direction_delta(direction: str, screen_height: float) -> float:
     raise ValueError(f"no distance for {direction!r}")
 
 
+class ScrollEvents(Protocol):
+    def wheel(self, dy: float) -> None: ...
+
+    def screen_height(self) -> float: ...
+
+
 class _QuartzEvents:
     """The real thing: one scroll-wheel event in pixel units, and the main screen's height."""
 
@@ -80,11 +87,11 @@ class _QuartzEvents:
 
 
 class Scroller:
-    def __init__(self, events=None):
+    def __init__(self, events: ScrollEvents | None = None):
         self._events = events
 
     @property
-    def events(self):
+    def events(self) -> ScrollEvents:
         if self._events is None:
             self._events = _QuartzEvents()
         return self._events

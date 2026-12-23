@@ -1,10 +1,12 @@
 from __future__ import annotations
 
 import os
+import threading
 import time
 from dataclasses import dataclass, field
 
 from vendor.opendive.mac import tree as T
+from vendor.opendive.mac.ax import MacReader
 from vendor.opendive.mac.walk import Limits
 
 from . import ax_labels, controlaction, keyboardfield, listitems, liveapps, menucontrols, placed, scope, surface
@@ -597,14 +599,11 @@ class _MainWindowBackend:
         return self.is_browser(pid)
 
 
-def make_reader():
+def make_reader() -> MacReader:
     """The vendored reader, with one thing made sturdier: which app is in front. The workspace's
     answer is only kept up to date by the main thread's run loop, so asked from another thread
     while the main one waits, it stays at whatever was in front before (found live: TextEdit
     "did not come to the front" for eight seconds while it was in front)."""
-    import threading
-    from vendor.opendive.mac.ax import MacReader
-
     class Reader(MacReader):
         def front(self):
             answered = command_target.pinned_front(self)

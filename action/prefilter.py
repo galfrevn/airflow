@@ -14,12 +14,17 @@ import re
 import threading
 from collections.abc import Callable
 from importlib.util import find_spec
+from typing import TYPE_CHECKING
 
 import numpy as np
 
 from runtime import environment
 from runtime.snapshot import Element, Snapshot
 from runtime.lang import fold
+
+if TYPE_CHECKING:
+    from .mlx_encoder import MlxEncoder
+    from .torch_encoder import TorchEncoder
 
 MODEL = "intfloat/multilingual-e5-small"
 _WORD = re.compile(r"\w{4,}")
@@ -147,7 +152,7 @@ class Prefilter:
         self.ensure()
         self._embed(["warm up"], "query: ")
 
-    def _build(self):
+    def _build(self) -> MlxEncoder | TorchEncoder:
         """The encoder for this machine: MLX when it is installed, torch only as the fallback."""
         if has_mlx():
             from .mlx_encoder import MlxEncoder
@@ -155,7 +160,7 @@ class Prefilter:
         from .torch_encoder import TorchEncoder
         return TorchEncoder(self.model, self.device)
 
-    def ensure(self):
+    def ensure(self) -> MlxEncoder | TorchEncoder:
         """Load the encoder if it was let go, and return it."""
         with self._lock:
             if self.net is None:

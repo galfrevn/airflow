@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import ctypes
 import subprocess
+from collections.abc import Iterator
 from contextlib import contextmanager
 
 CARBON = "/System/Library/Frameworks/Carbon.framework/Carbon"
@@ -51,7 +52,7 @@ def _write(run, value: str) -> None:
 
 
 @contextmanager
-def period_substitution(run=subprocess.run):
+def period_substitution(run=subprocess.run) -> Iterator[None]:
     """Turn double-space-to-period off for the block, restoring the user's value on exit.
 
     If the setting is off or unreadable there is nothing to change, and the block runs as is.

@@ -72,7 +72,7 @@ class MoonshineStream(Backend):
             raise ValueError(f"unknown per-language STT engine {engine!r}")
         self.languages = (lang,)
 
-    def stream(self):
+    def stream(self) -> _Stream:
         return _Stream(self)
 
 
@@ -105,7 +105,7 @@ class PickByConfidence(Backend):
         self.backends = backends
         self.languages = tuple(backends)
 
-    def stream(self):
+    def stream(self) -> _PickStream:
         return _PickStream({c: b.stream() for c, b in self.backends.items()})
 
 

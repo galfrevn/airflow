@@ -18,6 +18,7 @@ if TYPE_CHECKING:
     import numpy as np
     from transcription.base import Update
 
+    from .audio import LevelMeter
     from .command_owner import VoiceLease
     from .holdbuffer import HoldBuffer
     from .hush import SpeechBackend, SpeechStream
@@ -43,7 +44,7 @@ def finish_stream(stream: SpeechStream, decoding: AbstractContextManager, error:
         return None, error or f"{type(failure).__name__}: {failure}"
 
 
-def level_meter(factory):
+def level_meter(factory: Callable[..., LevelMeter]) -> LevelMeter:
     """The meter's floor and ceiling from data/stt.yaml, or the measured defaults."""
     try:
         from transcription import config

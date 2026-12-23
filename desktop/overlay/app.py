@@ -110,7 +110,7 @@ def _draw_text(text: str, x: float, y: float, attrs: dict) -> None:
 class OverlayView(NSView):
     """Paints one display's `ViewState` in a single AppKit pass."""
 
-    def initWithFrame_(self, frame):
+    def initWithFrame_(self, frame) -> OverlayView | None:
         self = objc.super(OverlayView, self).initWithFrame_(frame)
         if self is None:
             return None

@@ -50,7 +50,7 @@ def pack(source: str, destination: str, bits: int) -> dict:
     return marker
 
 
-def load(folder: str, bits: int):
+def load(folder: str, bits: int) -> object:
     """The model in `folder`, its Linear layers already quantized: built to that shape and the
     saved weights put in, with no cast afterwards."""
     import mlx.core as mx

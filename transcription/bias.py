@@ -4,10 +4,14 @@ import re
 import threading
 from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
+from typing import TYPE_CHECKING
 
 from runtime import lang as L, site_catalog
 
 from .token_index import TokenIndex
+
+if TYPE_CHECKING:
+    import mlx.core as mx
 
 WORD_MARK = "\u2581"
 _FOLDED_ASCII = re.compile(r"[a-z0-9 ]*")
@@ -205,7 +209,7 @@ class BiasedJoint:
             finally:
                 self.reset()
 
-    def logits(self, encoder_output, predictor_output):
+    def logits(self, encoder_output, predictor_output) -> mx.array:
         """Expose biased scores before advancing the prefix on a chosen token."""
         output = self.joint(encoder_output, predictor_output)
         return output + self._bias_for(output)
@@ -263,7 +267,7 @@ class BiasedJoint:
         return mx.array(padded, dtype=mx.float32).astype(output.dtype)
 
 
-def apply_hotword_bias(model, words, bonus: float):
+def apply_hotword_bias(model, words, bonus: float) -> BiasedJoint | None:
     """Wrap the model's joint network to favour the tokens of `words`; None when the bias is off."""
     if not words or not bonus:
         return None

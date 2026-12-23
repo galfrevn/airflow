@@ -21,6 +21,7 @@ from .prefilter import Prefilter, selector_identity
 
 if TYPE_CHECKING:
     import mlx.core as mx
+    import mlx.nn as nn
 
 DEFAULT_MODEL = "mlx-community/Qwen3-1.7B-4bit"
 MAX_ACTIONS = 3             # more lines than this is not an answer to the command we were given
@@ -113,7 +114,7 @@ class MLXSelector:
         self.last = Call(provider=self.provider, model=self.model)
         self.min_confidence = 0.0          # a caller may raise it for requests it trusts less
 
-    def _build(self):
+    def _build(self) -> nn.Module:
         """Load the network and the state derived from it (the static prompt cache)."""
         net, self.tok = self._load_network(self.model_id, adapter_path=self.adapter)
         self.eos = {self.tok.eos_token_id}
@@ -130,7 +131,7 @@ class MLXSelector:
         self.mx.eval(self._static_state)
         return net
 
-    def ensure(self):
+    def ensure(self) -> nn.Module:
         """Load the network if it was let go, and return it."""
         with self._lock:
             if self.net is None:

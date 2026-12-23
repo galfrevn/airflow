@@ -21,9 +21,13 @@ from __future__ import annotations
 
 import json
 import os
+from typing import TYPE_CHECKING
 
 from . import environment, wiretypes
 from .providers import registry
+
+if TYPE_CHECKING:
+    from .providers.base import Brain
 
 ON = ("1", "true", "yes", "on", "auto")
 OFF = ("0", "false", "no", "off")
@@ -168,7 +172,7 @@ def reported_account() -> str:
     return account if is_known_account(account) else "none"
 
 
-def planner(environ=None, path: str | None = None):
+def planner(environ=None, path: str | None = None) -> Brain:
     """The brain for the account the user chose, built. Raises BrainError when it cannot be: an
     unknown account, no stored key, or the program is not installed. Never picks another account
     than the chosen one: a request is not sent somewhere the user did not choose."""

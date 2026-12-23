@@ -261,7 +261,7 @@ class Endpointer:
         self.speech_end_time = end
         return "end"
 
-    def reset(self):
+    def reset(self) -> None:
         self.in_speech = False
         self.loud = 0
         self.quiet = 0

@@ -104,7 +104,7 @@ class ParakeetRedecode(Backend):
 
         return prepare_hot_list(words, index.surfaces, self._bonus, index)
 
-    def decode(self, audio: np.ndarray, screen: HotList | None = None):
+    def decode(self, audio: np.ndarray, screen: HotList | None = None) -> object:
         """Decode the audio so far; a completely zero window has no words."""
         if _is_digital_silence(audio):
             return _EmptyDecode()

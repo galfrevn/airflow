@@ -14,13 +14,13 @@ from .utterance import HeardSoFar, PartialFollower, RunningCommand, feed_command
 from .utterance import level_meter as _level_meter
 
 if TYPE_CHECKING:
-    from collections.abc import Callable
+    from collections.abc import Callable, Iterator
     from .holdstate import HoldPress
-    from .live import LiveCommand
+    from .live import LiveCommand, LiveReport
 
 
 def listen(source, backend, live: LiveCommand, default_lang: str, on_partial=None, once: bool = False, activation=None,
-           second=None, should_stop=None, endpointer_factory: Callable[[], object] | None = None):
+           second=None, should_stop=None, endpointer_factory: Callable[[], object] | None = None) -> Iterator[LiveReport]:
     """Yield one report for each accepted utterance, releasing every voice lease on exit."""
     from .audio import SR, Endpointer, LevelMeter, stream_origin
     from .holdbuffer import HoldBuffer

@@ -46,7 +46,7 @@ def grab_window(window_number: int, graphics: WindowGraphics, part: list[float] 
         return None
 
 
-def crop_in_points(image, window_frame: list, element_frame: list):
+def crop_in_points(image: object, window_frame: list, element_frame: list) -> object:
     """The part of a full-resolution window image an element covers, drawn at one pixel a point.
 
     The crop and the scale happen on the pixels inside Core Graphics, so a Retina window is never
