@@ -27,7 +27,7 @@ def listen(source, backend, live: LiveCommand, default_lang: str, on_partial=Non
     from collections import deque
     hold = activation is not None and activation.mode == "hold"
     meant = (lambda text, lang: activation.text(text, lang)) if activation is not None else (lambda text, lang: text)
-    ep = (endpointer_factory or Endpointer)()
+    ep = (endpointer_factory or partial(Endpointer, learns_in_speech=not hold))()
     meter = _level_meter(LevelMeter)
     measurement = getattr(live, "measurement", None)
     decoding = nullcontext()
@@ -43,7 +43,7 @@ def listen(source, backend, live: LiveCommand, default_lang: str, on_partial=Non
     last_raw_text, last_raw_lang = "", default_lang   # last non-empty decode, in case the final one is blank
     stream_error = ""
     screen_limits = screenwords.configured_limits()
-    held = HoldBuffer(source, hold, lambda: activation.open)
+    held = HoldBuffer(source, hold, lambda: activation.open, ep)
     command_runner = RunningCommand(live, held, backend)
     voice = VoiceLease(live)
     follower = PartialFollower(live, voice, on_partial, not hold)
@@ -243,6 +243,7 @@ def listen(source, backend, live: LiveCommand, default_lang: str, on_partial=Non
                 # The pointer is read only while the sentence is open; its origin is when the first audio was captured.
                 voice.stream_started(stream_origin(captured_at, [*pre, chunk]))
                 stream_error, last_raw_text, last_raw_lang = "", "", default_lang
+                follower.stall.reset()
                 replay.begin(pre)                     # this sentence's audio, kept until it ends, for a second hearing
                 if not hold:
                     utterance_stop = item_stop or capture_stop(live.ex.stop)
@@ -260,7 +261,6 @@ def listen(source, backend, live: LiveCommand, default_lang: str, on_partial=Non
                         feed_command(stream, pre.popleft(), captured_at if hold else None)
             voiced = ep.speech_end_time or voiced
             replay.append(chunk)
-            fresh = False
             try:
                 with decoding:
                     updates = feed_command(stream, chunk, captured_at if hold else None)
@@ -268,8 +268,7 @@ def listen(source, backend, live: LiveCommand, default_lang: str, on_partial=Non
                 stream_error = f"{type(exc).__name__}: {exc}"
                 updates, ev = (), "end"
                 ep.reset()
-            for u in updates or ():
-                last, fresh = u, True
+            last, fresh = (updates[-1], True) if updates else (last, False)
             if updates is not None and last is not None and ev != "end":
                 lang = last.lang or default_lang
                 text = meant(last.text, lang)
@@ -295,6 +294,7 @@ def listen(source, backend, live: LiveCommand, default_lang: str, on_partial=Non
         raise
     else:
         if stream is not None or accepted or active:
-            report = close_utterance("the audio source ended before the utterance did")
+            is_off = should_stop is not None and should_stop()
+            report = close_utterance("" if is_off else "the audio source ended before the utterance did", is_abandoned=is_off)
             if report is not None:
                 yield report

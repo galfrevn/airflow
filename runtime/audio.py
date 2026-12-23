@@ -1,5 +1,4 @@
-"""Audio in: the microphone or a file as 16 kHz mono float32 chunks, and a simple energy endpointer.
-Audio never leaves this process."""
+"""Audio in, as 16 kHz mono float32 chunks. It never leaves this process."""
 from __future__ import annotations
 
 import queue
@@ -10,6 +9,7 @@ from typing import Protocol
 import numpy as np
 
 from .host import devices
+from .noisefloor import SteadyNoise
 
 SR = 16000
 CHUNK = 1280           # 80 ms
@@ -38,8 +38,7 @@ def capture_time(chunk: object) -> float | None:
 
 
 def unstamped(chunk: object) -> object:
-    """The samples of a chunk as a plain array, as the speech models and the rest of the runtime
-    take them; a chunk with no stamp as it is."""
+    """The samples of a chunk as a plain array, as the speech models take them."""
     return chunk.view(np.ndarray) if isinstance(chunk, CapturedChunk) else chunk
 
 
@@ -216,10 +215,7 @@ class FileSource:
 
 
 class LevelMeter:
-    """The loudness of one chunk as a number from 0 to 1, between a floor and a ceiling.
-
-    Only the measurement leaves this module: the audio itself never does.
-    """
+    """The loudness of one chunk as a number from 0 to 1, between a floor and a ceiling."""
 
     def __init__(self, floor: float = 0.004, ceiling: float = 0.2):
         self.floor, self.ceiling = floor, max(ceiling, floor + 1e-6)
@@ -236,17 +232,17 @@ class LevelMeter:
 class Endpointer:
     """Energy-based utterance boundaries.
 
-    feed(chunk) -> "start" when speech begins, "end" once `silence_ms` of quiet followed
-    speech, else None. The noise floor adapts while nobody speaks. `speech_end_time` is the
-    time.perf_counter() at which the last loud chunk arrived: the reference point of the
-    action-start latency.
+    `speech_end_time` is the time.perf_counter() at which the last loud chunk arrived: the
+    reference point of the action-start latency.
     """
 
-    def __init__(self, silence_ms: int = 400, min_speech_ms: int = 160, ratio: float = 3.0, floor: float = 0.004):
+    def __init__(self, silence_ms: int = 400, min_speech_ms: int = 160, ratio: float = 3.0, floor: float = 0.004,
+                 learns_in_speech: bool = True):
         self.silence_chunks = max(1, silence_ms // 80)
         self.min_chunks = max(1, min_speech_ms // 80)
         self.ratio, self.floor = ratio, floor
         self.noise = floor
+        self._steady_noise = SteadyNoise() if learns_in_speech else None
         self.reset()
 
     @property
@@ -255,7 +251,9 @@ class Endpointer:
         return self.quiet * 80.0 if self.in_speech else 0.0
 
     def close(self) -> str:
-        """End the current utterance now (the caller decided that the command is complete)."""
+        """End the current utterance now, as the caller decided: what is still heard is the room."""
+        if self._steady_noise is not None:
+            self.noise = max(self.noise, self._steady_noise.level_of_last(self.silence_chunks))
         end = self.speech_end_time
         self.reset()
         self.speech_end_time = end
@@ -267,9 +265,16 @@ class Endpointer:
         self.quiet = 0
         self.speech_end_time = None
 
+    def stands_out(self, loudness: float) -> bool:
+        """Whether a loudness is more than the noise of the room, learning a noise that never stops."""
+        if self._steady_noise is not None:
+            self.noise = max(self.noise, self._steady_noise.level_after(loudness))
+        return loudness > max(self.floor, self.noise * self.ratio)
+
     def feed(self, chunk) -> str | None:
+        """Tell "start" when speech begins, "end" once enough quiet followed it, else None."""
         rms = float(np.sqrt(np.mean(np.square(chunk)))) if len(chunk) else 0.0
-        is_loud = rms > max(self.floor, self.noise * self.ratio)
+        is_loud = self.stands_out(rms)
         if not self.in_speech:
             if is_loud:
                 self.loud += 1

@@ -451,8 +451,11 @@ judge:
 # said near the Mac runs unless a model judged it addressed: the fail-closed default. `act` treats
 # it as addressed, the way the agent behaved before the addressing check, at the risk that anything
 # said near the Mac can act; turn it on only on a Mac that a single person uses.
+# stalled_words_ms: with no key to end it, a sentence also ends when no new word was heard for this long,
+# though the room is never quiet (a fan, music): its silence alone would never come (runtime/utterance.py).
 listening:
   unattributed: ignore
+  stalled_words_ms: 1200
 
 # Everyday commands (runtime/commandwords.py): what each one does. The words that ask for it are the `commands`
 # block of each language pack (data/lang). `page` replaces the lines when a web page is in front, and `where`

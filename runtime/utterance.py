@@ -1,14 +1,17 @@
 from __future__ import annotations
 
 import functools
+import re
 import threading
 import time
 from concurrent.futures import Future
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
 from . import screenwords
+from .audio import CHUNK, SR
 from .hush import StopListener
+from .lang import fold
 from .partial_confidence import partial_confidence
 
 if TYPE_CHECKING:
@@ -23,6 +26,10 @@ if TYPE_CHECKING:
     from .hush import SpeechBackend, SpeechStream
     from .live import LiveCommand, LiveReport
     from .snapshot import Snapshot
+
+DEFAULT_STALLED_WORDS_MS = 1200
+CHUNK_IN_MILLISECONDS = CHUNK * 1000 // SR
+_WORDS = re.compile(r"\w+")
 
 
 def feed_command(stream: SpeechStream, chunk: np.ndarray, captured_at: float | None) -> list[Update] | None:
@@ -72,12 +79,45 @@ class HeardSoFar:
     is_fresh: bool
 
 
+class WordStall:
+    def __init__(self, longest_in_chunks: int) -> None:
+        """Watch for a sentence that gets no new word though the room never goes quiet."""
+        self._longest_in_chunks = longest_in_chunks
+        self.reset()
+
+    def reset(self) -> None:
+        """Forget the words of the last sentence."""
+        self._words: list[str] = []
+        self._chunks_without_a_word = 0
+
+    def has_stalled(self, text: str) -> bool:
+        """Whether this chunk completes the longest pause without a new word, given all the words so far."""
+        words = _WORDS.findall(fold(text))
+        if not words or words != self._words:
+            self._words, self._chunks_without_a_word = words, 0
+            return False
+
+        self._chunks_without_a_word += 1
+
+        return self._chunks_without_a_word >= self._longest_in_chunks
+
+
+def configured_stall() -> WordStall:
+    """The pause without a new word that ends a sentence, from data/fast.yaml."""
+    from .fast import config
+
+    milliseconds = (config().get("listening") or {}).get("stalled_words_ms", DEFAULT_STALLED_WORDS_MS)
+
+    return WordStall(max(1, int(milliseconds) // CHUNK_IN_MILLISECONDS))
+
+
 @dataclass(frozen=True)
 class PartialFollower:
     live: LiveCommand
     voice: VoiceLease
     on_partial: Callable[[Update], None] | None
     may_close: bool
+    stall: WordStall = field(default_factory=configured_stall)
 
     def is_over(self, heard: HeardSoFar) -> bool:
         """Act on what is heard of a sentence so far, and tell whether it is over with no silence after it."""
@@ -88,7 +128,10 @@ class PartialFollower:
 
         self.live.update(heard.text, heard.lang, heard.quiet_ms, partial_confidence(heard.update), heard.is_fresh)
 
-        return self.may_close and self.live.should_close(heard.text, heard.lang, heard.quiet_ms)
+        if not self.may_close:
+            return False
+
+        return self.stall.has_stalled(heard.text) or self.live.should_close(heard.text, heard.lang, heard.quiet_ms)
 
 
 def _finish_into(finished: Future[LiveReport], finish: Callable[[], LiveReport]) -> None:

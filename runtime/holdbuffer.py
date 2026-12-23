@@ -4,7 +4,7 @@ from collections import deque
 from collections.abc import Callable, Iterable, Iterator
 from typing import Protocol
 
-from .audio import MAX_QUEUED_CHUNKS, capture_time, unstamped
+from .audio import MAX_QUEUED_CHUNKS, Endpointer, capture_time, unstamped
 from .audio_stop import StopMark, StopTracker, capture_stop
 from .heldmic import capture_ownership, capture_press
 from .holdstate import HoldPress
@@ -24,10 +24,13 @@ class StopSetting(Protocol):
 
 
 class HoldBuffer:
-    def __init__(self, source: Iterable[object], is_hold: bool, is_key_open: Callable[[], bool]) -> None:
+    def __init__(self, source: Iterable[object], is_hold: bool, is_key_open: Callable[[], bool],
+                 room: Endpointer | None = None) -> None:
+        """Buffer what is heard during a command; `room` knows how loud its silence is."""
         self._chunks = iter(source)
         self._is_hold = is_hold
         self._is_key_open = is_key_open
+        self._room = room
         self._held_back: deque[tuple[HeardChunk, StopMark]] = deque()
         self._has_ended = False
         self._stop_tracker = StopTracker()
@@ -155,7 +158,7 @@ class HoldBuffer:
         self._gap_recovery = detector
 
     def _split_after_last_boundary(self) -> tuple[list[tuple[HeardChunk, StopMark]], ReplayGap, bool]:
-        detector = ReplayGap(self._is_hold)
+        detector = ReplayGap(self._is_hold, self._room)
         fresh: list[tuple[HeardChunk, StopMark]] = []
         has_boundary = False
         for buffered in self._held_back:
@@ -176,7 +179,7 @@ class HoldBuffer:
             return detector, False
 
         fresh.clear()
-        return ReplayGap(self._is_hold), True
+        return ReplayGap(self._is_hold, self._room), True
 
     def _track_stop(self, stop_flag: StopSetting) -> bool:
         has_just_stopped = self._stop_tracker.observe(stop_flag)
