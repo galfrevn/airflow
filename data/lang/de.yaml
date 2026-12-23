@@ -270,3 +270,76 @@ realtime:
 warnings:
   capture: "Ich kann den Bildschirm nicht sehen: prüfe die Berechtigung für Bildschirmaufnahme in den Systemeinstellungen. macOS bindet die Berechtigung an diese App, also braucht eine neu gebaute App sie erneut."
   no_judge: "I have no model to tell whether you are talking to me, so only the commands the rules recognize will run."
+commands:
+  skipped: [der, die, das, den, dem, des, zu, zum, zur, mein, meine, meinen]
+  courtesy: [bitte, "kannst du", "könntest du", "kannst du bitte", "könntest du bitte", "könnten sie", "können sie",
+             "ich möchte", "ich will", "ich brauche", jetzt, dann, also, mal, "mach mal"]
+  endings: [bitte, jetzt, mal, danke, "sofort", "kurz", "einmal", "für mich", "wenn du kannst"]
+  words:
+    open: [öffne, öffnen, erstelle, erstellen]
+    close: [schließe, schließ, schließen, schliesse, schliess, schliessen]
+    go: [gehe, geh, gehen, wechsle, wechseln, springe, spring, springen]
+    reopen: [öffne, öffnen]
+    reload: [aktualisiere, aktualisier, aktualisieren]
+    make: [mach, mache, machen]
+    copy: [kopiere, kopier, kopieren]
+    cut: [schneide, schneid]
+    select: [wähle, wähl, markiere, markier]
+    this: [diese, diesen, dieses, aktuelle, aktuellen, "diese aktuelle", "diesen aktuellen"]
+    tab: [tab, reiter, registerkarte]
+    page: [seite, webseite, website, tab, reiter, registerkarte]
+    selected: [es, auswahl, markierung, "markierten text", "markierte text", "was ich markiert habe"]
+  say:
+    tab_new:
+      - "[<open>] [ein|einen|eine] (neuer|neuen|neue|weiteren|weitere) <tab> [<open>|auf]"
+      - "mach [ein|einen|eine] (neuen|neue|weiteren) <tab> auf"
+    tab_close:
+      - "<close> [<this>] <tab>"
+      - "[<this>] <tab> (<close>|zumachen)"
+      - "mach [<this>] <tab> zu"
+    tab_next:
+      - "[<go>] (nächsten|nächster|nächste) <tab> [<go>]"
+      - "[<go>] <tab> rechts [<go>]"
+    tab_previous:
+      - "[<go>] [zurück] (vorherigen|vorheriger|vorherige|vorigen|voriger) <tab> [<go>]"
+      - "[<go>] [zurück] <tab> links [<go>]"
+    tab_reopen:
+      - "<reopen> [wieder] [zuletzt] geschlossenen <tab> [wieder]"
+      - "[zuletzt] geschlossenen <tab> wieder (öffnen|herstellen)"
+      - "(stelle|stell|stellen) [zuletzt] [geschlossenen] <tab> wieder [her]"
+      - "[zuletzt] [geschlossenen] <tab> wiederherstellen"
+    back:
+      - "zurück"
+      - "<go> zurück"
+      - "[<go>] [eine] seite zurück"
+    forward:
+      - "vorwärts"
+      - "<go> vorwärts"
+      - "[<go>] [eine] seite (vor|vorwärts)"
+    reload:
+      - "lade [<this>] <page> neu"
+      - "<reload> [<this>] <page>"
+      - "<page> (neu laden|neuladen|aktualisieren)"
+    undo:
+      - "[<make>] [das|dies|dieses|letzte änderung|letzte aktion|letzten schritt|was ich gerade gemacht habe] rückgängig [<make>]"
+      - "(befehl|strg|control|command) z"
+    redo:
+      - "(stelle|stell) (letzte änderung|letzte aktion|rückgängig gemachte änderung) wieder her"
+      - "(letzte änderung|letzte aktion|rückgängig gemachte änderung) wiederherstellen"
+    copy:
+      - "<copy> [<selected>]"
+      - "<selected> kopieren"
+    paste:
+      - "füge [es|text|inhalt|zwischenablage|inhalt zwischenablage|kopierten text|kopierte] ein"
+      - "[es|text|inhalt|zwischenablage|inhalt zwischenablage|kopierten text|kopierte] einfügen"
+    cut:
+      - "<cut> <selected> aus"
+      - "[<selected>] ausschneiden"
+    select_all:
+      - "<select> alles [aus]"
+      - "alles (auswählen|markieren)"
+    copy_all:
+      - "<copy> alles"
+      - "alles kopieren"
+      - "<copy> gesamten text"
+      - "gesamten text kopieren"

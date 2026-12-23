@@ -270,3 +270,61 @@ realtime:
 warnings:
   capture: "Je ne vois pas l'écran : vérifie l'autorisation Enregistrement de l'écran dans Réglages Système. macOS lie l'autorisation à cette app, donc une app reconstruite en a de nouveau besoin."
   no_judge: "I have no model to tell whether you are talking to me, so only the commands the rules recognize will run."
+commands:
+  skipped: [le, la, les, un, une, mon, ma, mes, de, du, des, à, au, aux, sur]
+  courtesy: [peux-tu, pouvez-vous, pourrais-tu, pourriez-vous, "je veux", "je voudrais", "j'aimerais", "il faut",
+             "s'il te plaît", "s'il vous plaît", stp, svp, alors, bon, maintenant, "tu peux", "vous pouvez"]
+  endings: ["s'il te plaît", "s'il vous plaît", stp, svp, merci, maintenant, "tout de suite", "une seconde", "un instant",
+            "si tu peux", "si tu veux"]
+  words:
+    open: [ouvre, ouvrir, ouvrez, crée, créer, créez]
+    close: [ferme, fermer, fermez]
+    go: [va, aller, passe, passer, bascule, basculer, change, changer]
+    back: [reviens, revenir, retourne, retourner, repasse]
+    reopen: [rouvre, rouvrir, rouvrez, restaure, restaurer, restaurez, récupère, récupérer]
+    reload: [recharge, recharger, rechargez, actualise, actualiser, actualisez, rafraîchis, rafraîchir]
+    undo: [défais, défaire, défaites]
+    redo: [rétablis, rétablir, rétablissez]
+    copy: [copie, copier, copiez]
+    paste: [colle, coller, collez]
+    cut: [coupe, couper, coupez]
+    select: [sélectionne, sélectionner, sélectionnez]
+    this: [ce, cet, cette]
+    tab: [onglet, "l'onglet"]
+    closed: [fermé, "que j'ai fermé", "que je viens de fermer"]
+    selected: [ça, cela, ceci, sélection, "texte sélectionné", "ce que j'ai sélectionné"]
+  say:
+    tab_new:
+      - "[<open>] [autre] (nouvel onglet|onglet supplémentaire)"
+      - "<open> [autre] onglet"
+      - "autre onglet"
+    tab_close:
+      - "<close> [<this>] <tab> [actuel|courant|en cours|ouvert]"
+    tab_next:
+      - "[<go>] (<tab> suivant|prochain onglet|prochain <tab>)"
+      - "[<go>] <tab> droite"
+    tab_previous:
+      - "[<go>|<back>] (<tab> précédent|<tab> gauche|onglet précédent)"
+    tab_reopen:
+      - "<reopen> [dernier] <tab> [fermé|<closed>]"
+      - "<open> [de nouveau|à nouveau] dernier <tab> fermé"
+    back:
+      - "(<back>|<go>) en arrière"
+      - "retour en arrière"
+      - "<back> page précédente"
+    forward:
+      - "<go> en avant"
+      - "avance [d'une] page"
+    reload:
+      - "<reload> [<this>] (page|site|<tab>)"
+    undo:
+      - "annule (dernière action|dernière modification|dernier changement|ce que j'ai fait|ce que je viens de faire)"
+      - "<undo> [ça|cela|ceci|dernière action|dernière modification|dernier changement|ce que j'ai fait]"
+      - "(commande|contrôle) z"
+    redo:
+      - "<redo> [ça|cela|ceci|dernière action|dernière modification|ce que j'ai annulé]"
+    copy: ["<copy> [<selected>]"]
+    paste: ["<paste> [ça|cela|ceci|presse-papiers|texte copié|ce que j'ai copié|ce que je viens de copier]"]
+    cut: ["<cut> <selected>"]
+    select_all: ["<select> tout [texte|document]", "tout sélectionner"]
+    copy_all: ["<copy> tout [texte|document]"]
