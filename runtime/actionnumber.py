@@ -37,12 +37,20 @@ def split_times(text: str) -> tuple[str, int]:
     return match["what"], times
 
 
-def parse_seconds(text: str, shown: str) -> str:
-    """The seconds a timed wait names, written one way whatever the line did."""
+def seconds_named(text: str) -> float | None:
+    """The seconds a text names ("2", "2s", "2 s"); None when it holds no number."""
     match = SECONDS.fullmatch(text)
     if match is None or not match["seconds"].strip("."):
+        return None
+    return float(match["seconds"])
+
+
+def parse_seconds(text: str, shown: str) -> str:
+    """The seconds a timed wait names, written one way whatever the line did."""
+    seconds = seconds_named(text)
+    if seconds is None:
         raise ParseError(f"wait takes nothing, or a number of seconds: {shown}")
-    return f"{float(match['seconds']):g}"
+    return f"{seconds:g}"
 
 
 def parse_points(text: str, shown: str) -> tuple[tuple[int, int], ...]:
