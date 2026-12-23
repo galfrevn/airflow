@@ -1,0 +1,61 @@
+# Every top-level block a language pack may carry, and how a missing one behaves.
+#
+# required: loading or the language's core behavior (routing, confirming, stopping, risk words)
+#           breaks or silently turns off without it. `bundled_in` names a data file keyed by
+#           language code that may carry the block instead of the pack.
+# shared:   the words of every installed pack are merged, so one pack carrying them covers all
+#           languages. A pack adds its own words but never has to.
+# optional: a feature of the language: without it the feature does nothing or English is used.
+#
+# A block that is not listed here fails `python -m tools.checks.languages`.
+
+required:
+  code: {}
+  stt: {}
+  confirm: {}
+  stop_phrases: {}
+  fast: {}
+  answers: {}
+  readout_question: {}
+  risk_labels: {}
+  trash_names: {}
+  installation_folders: {}
+  search_labels: {}
+  checkout_words: {}
+  commit_labels: {}
+  password_labels: {}
+  scroll: {bundled_in: data/scroll.yaml}
+  negation: {bundled_in: data/negation.yaml}
+  routing: {bundled_in: data/routing.yaml}
+
+shared:
+  - exact_risk_labels
+  - message_labels
+  - refusals
+  - refused_choices
+  - history_tools
+  - stop_names
+  - wake
+
+optional:
+  - name
+  - activity
+  - awaited
+  - commands
+  - described_goals
+  - guide
+  - langid_words
+  - list_navigation
+  - only_waits
+  - question_openings
+  - reacting
+  - realtime
+  - recollection
+  - routines
+  - routing_fallback
+  - rules
+  - text_box_moves
+  - visible_goals
+  - voice
+  - warnings
+  - world
