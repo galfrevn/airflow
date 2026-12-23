@@ -125,19 +125,6 @@ def missing() -> list[str]:
     return [name for name in lock() if path(name) is None]
 
 
-def _have(target: str, size: int) -> int:
-    for candidate, whole in ((target, True), (target + ".part", False)):
-        try:
-            n = os.path.getsize(candidate)
-        except OSError:
-            continue
-        if whole and n == size:
-            return size
-        if not whole:
-            return min(n, size)
-    return 0
-
-
 def digest(file: str) -> str:
     h = hashlib.sha256()
     with open(file, "rb") as f:

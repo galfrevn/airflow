@@ -318,7 +318,7 @@ allowlist is cheap to add and is not built yet.
    - `runtime/session.py` verifies the last action locally before accepting a `done` in the same
      reply, and asks for a corrective turn when the effect is unverified.
    - `runtime/conversation.py` with `runtime/treediff.py` sends only screen changes in incremental
-     planner conversations (`planner_conversation: true` in `data/fast.yaml`).
+     planner conversations (`planner_conversation` in `data/fast.yaml`, shipped `false`).
    - `runtime/escalation.py` switches the default OpenRouter planner once to
      `deepseek/deepseek-v4-pro` after two ineffective steps or a loop.
 2. **Keyboard layout-aware shortcuts (implemented; one related item open).**
