@@ -43,7 +43,7 @@ def _take(steps: tuple[Step, ...]) -> None:
     for step in steps:
         try:
             step()
-        except Exception:  # noqa: BLE001  the command that needs it loads it, and says what is wrong
+        except Exception:  # the command that needs it loads it, and says what is wrong
             logging.getLogger(__name__).debug("A warm-up step failed", exc_info=True)
 
 

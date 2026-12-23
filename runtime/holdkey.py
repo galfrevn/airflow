@@ -215,7 +215,7 @@ class HoldKey:
                 lambda stop_loop: self._activate(attempt, ready, stop_loop),
                 lambda: self._is_cancelled(attempt),
             )
-        except Exception:  # a failed tap loop must not leave the key held
+        except Exception:  # noqa: BLE001  the native tap loop may fail in any way, and the key must not stay held
             self._fail_closed_if_running(attempt, ready)
         finally:
             self._finish(attempt, ready)

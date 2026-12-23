@@ -37,7 +37,7 @@ class RevisionTracker:
             return False
         try:
             attach(self.record_notification)
-        except Exception:  # attaching crosses an injected observer boundary
+        except Exception:  # noqa: BLE001  attaching crosses an injected observer boundary
             return False
         self.structured = True
         return True

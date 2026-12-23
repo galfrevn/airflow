@@ -129,7 +129,7 @@ def test_concurrent_stops_kill_and_reap_only_once() -> None:
         try:
             barrier.wait(timeout=1.0)
             subprocess_process.stop()
-        except Exception as error:
+        except Exception as error:  # noqa: BLE001  the stopping thread hands whatever it raised to the assertion
             errors.append(error)
 
     threads = [threading.Thread(target=stop) for _ in range(2)]

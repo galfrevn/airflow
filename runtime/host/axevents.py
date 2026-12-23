@@ -76,7 +76,7 @@ def _read_values(
 ) -> Mapping[str, object]:
     try:
         values = read(element, names)
-    except Exception:  # an element can disappear while its notification is read
+    except Exception:  # noqa: BLE001  an element can disappear while its notification is read
         return {}
 
     return values if isinstance(values, Mapping) else {}
@@ -100,7 +100,7 @@ def _read_application_services_attributes(element: object, names: tuple[str, ...
 def _copy_attribute(accessibility: object, element: object, name: str) -> object | None:
     try:
         result = accessibility.AXUIElementCopyAttributeValue(element, name, None)
-    except Exception:  # a vanished element or unsupported attribute is no metadata
+    except Exception:  # noqa: BLE001  a vanished element or unsupported attribute is no metadata
         return None
     if not isinstance(result, tuple) or len(result) < 2:
         return None

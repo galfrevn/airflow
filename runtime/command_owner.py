@@ -118,7 +118,7 @@ class VoiceLease:
             self._live.cancel()
             if has_failed:
                 self._live.notify("state", value="idle", failed=True)
-        except BaseException as error:
+        except BaseException as error:  # noqa: BLE001  a failed cancel is kept and raised after finishing
             failure = error
 
         try:

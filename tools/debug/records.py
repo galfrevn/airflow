@@ -73,7 +73,7 @@ def project_row(projector: RowProjector, source: str, raw: RawRow) -> tuple[floa
     """Project an untrusted row and retain it only when it has a finite numeric time."""
     try:
         payload = projector(source, raw)
-    except Exception:
+    except Exception:  # noqa: BLE001  the injected projector may fail on any raw record, and then the record is skipped
         return None
     if not isinstance(payload, dict):
         return None

@@ -67,7 +67,7 @@ def mark_before_read(reads: StructuralReads | None, pid: object) -> ReadMark | N
 
     try:
         watch = reads.watch(pid)
-    except Exception:  # an unavailable watcher leaves the read without structural evidence
+    except Exception:  # noqa: BLE001  an unavailable injected watcher leaves the read without structural evidence
         return None
 
     if not _is_listening(watch):
@@ -75,7 +75,7 @@ def mark_before_read(reads: StructuralReads | None, pid: object) -> ReadMark | N
 
     try:
         return ReadMark(watch, watch.mark())
-    except Exception:  # a watcher that cannot mark leaves the read unvouched
+    except Exception:  # noqa: BLE001  an injected watcher that cannot mark leaves the read unvouched
         return None
 
 
@@ -89,7 +89,7 @@ def record_revision(snapshot: Snapshot, watch: StructuralWatch, *, is_stale: boo
         mark = start_mark if start_mark is not None else watch.mark()
         token, changed = watch.observe_read(snapshot, window_key_for(snapshot), mark)
         is_stale = is_stale or changed or token.pid != _target(snapshot)
-    except Exception:  # A watcher that cannot register the read leaves it unvouched.
+    except Exception:  # noqa: BLE001  an injected watcher that cannot register the read leaves it unvouched
         return None
 
     recorded = RecordedRevision(token, is_stale)
@@ -131,7 +131,7 @@ class StructuralGuard:
         recorded = recorded_revision(snapshot)
         try:
             watch = reads.watch(pid)
-        except Exception:  # Previously observed reads cannot survive losing their watcher.
+        except Exception:  # noqa: BLE001  reads observed earlier cannot survive losing their injected watcher
             self._stale = recorded is not None
             return
 
@@ -164,7 +164,7 @@ class StructuralGuard:
 
         try:
             delta = self._watch.delta_since(self._token)
-        except Exception:  # a watcher that cannot be asked is not evidence
+        except Exception:  # noqa: BLE001  an injected watcher that cannot be asked is not evidence
             return "observer_lost"
 
         if delta.unchanged:

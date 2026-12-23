@@ -72,7 +72,7 @@ class Target:
                 ax.AS.AXUIElementPerformAction(window, "AXRaise")
                 ax.set_attr(window, "AXMain", True)
                 ax.set_attr(window, "AXFocused", True)
-        except Exception:
+        except Exception:  # noqa: BLE001  any native activation failure means the target is not in front
             return False
 
         deadline = time.monotonic() + timeout
@@ -175,7 +175,7 @@ def actual_front(reader) -> dict | None:
         return None
     try:
         return ask()
-    except Exception:
+    except Exception:  # noqa: BLE001  the injected question may fail in any way, and no answer is then given
         return None
 
 

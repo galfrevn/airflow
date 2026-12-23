@@ -137,7 +137,7 @@ def start_send(process: Subprocess, text: str, barrier: threading.Barrier | None
 
         try:
             process.send(text)
-        except Exception as error:
+        except Exception as error:  # noqa: BLE001  the sender thread hands whatever it raised to the assertion
             errors.append(error)
 
     thread = threading.Thread(target=send)

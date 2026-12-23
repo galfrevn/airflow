@@ -31,7 +31,7 @@ class Journey(Following):
         except JourneyEnded as ending:
             self.report(str(ending))
             self.capture("end")
-        except Exception as error:
+        except Exception as error:  # noqa: BLE001  whatever breaks the check itself is reported as its result
             traceback.print_exc()
             self.report(f"the check itself failed: {type(error).__name__}: {error}")
 

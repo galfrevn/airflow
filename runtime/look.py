@@ -266,7 +266,7 @@ class PictureRequest:
                 return None
 
             picture, added = taken
-        except Exception:  # A failed host read cannot establish picture provenance.
+        except Exception:  # noqa: BLE001  a failed host read cannot establish picture provenance
             return None
 
         if added is not None:
@@ -286,7 +286,7 @@ class PictureRequest:
                 return False
 
             return self._matches(pending.context, pending.changed)
-        except Exception:  # Host failures must never authorize a send.
+        except Exception:  # noqa: BLE001  a host failure must never authorize a send
             return False
 
 

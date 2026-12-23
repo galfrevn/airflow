@@ -39,7 +39,7 @@ def finish_stream(stream: SpeechStream, decoding: AbstractContextManager, error:
     try:
         with decoding:
             return stream.finish(), error
-    except Exception as failure:
+    except Exception as failure:  # noqa: BLE001  an injected stream failure becomes the utterance's error
         return None, error or f"{type(failure).__name__}: {failure}"
 
 

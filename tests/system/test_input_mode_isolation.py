@@ -62,7 +62,7 @@ def _observe_mode_in_thread(
         keys.acting_on(bundle_id)
         barrier.wait(timeout=BARRIER_TIMEOUT_SECONDS)
         observations[bundle_id] = keys.is_hardware_app()
-    except Exception as error:
+    except Exception as error:  # noqa: BLE001  the worker thread hands whatever it raised to the assertion
         errors.append(error)
 
 

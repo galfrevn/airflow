@@ -286,7 +286,7 @@ def test_close_wakes_a_pending_receive() -> None:
     def wait_for_message() -> None:
         try:
             socket.receive(2.0)
-        except BaseException as error:
+        except BaseException as error:  # noqa: BLE001  the waiter thread hands whatever it raised to the assertion
             errors.append(error)
 
     waiter = threading.Thread(target=wait_for_message)

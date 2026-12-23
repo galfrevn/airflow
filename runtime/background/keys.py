@@ -107,14 +107,14 @@ def _clicked(ports: Ports, request: Request, before: tuple, window_before: tuple
 def _window_changed(ports: Ports, window: object | None, window_before: tuple) -> bool:
     try:
         return verify.window_signature(ports.accessibility, window) != window_before
-    except Exception:  # A failed read-back is uncertainty, never a verified change.
+    except Exception:  # noqa: BLE001  a failed native read-back is uncertainty, never a verified change
         return False
 
 
 def _signature_changed(ports: Ports, handle: object, before: tuple) -> bool:
     try:
         return verify.signature(ports.accessibility, handle) != before
-    except Exception:  # A failed read-back is uncertainty, never a verified change.
+    except Exception:  # noqa: BLE001  a failed native read-back is uncertainty, never a verified change
         return False
 
 
@@ -136,7 +136,7 @@ def _type(request: Request, ports: Ports) -> Delivery | None:
     try:
         is_ready = not request.replaces_value or ports.events.press(SELECT_ALL, request.pid)
         posted = is_ready and ports.events.type_text(text, request.pid)
-    except Exception:  # A posting call that raised may already have partially typed the text.
+    except Exception:  # noqa: BLE001  a posting call that raised may already have partially typed the text
         posted = False
     if ports.should_stop():
         return stopped_delivery(PidEvents.name)
@@ -174,7 +174,7 @@ def _role_of(accessibility, handle: object) -> object:
         return UNREADABLE_ROLE
     try:
         return accessibility.attr_raw(handle, "AXRole")
-    except Exception:  # A role that cannot be read is not safe to act on.
+    except Exception:  # noqa: BLE001  a role the native call cannot read is not safe to act on
         return UNREADABLE_ROLE
 
 

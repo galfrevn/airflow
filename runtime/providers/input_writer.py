@@ -132,7 +132,7 @@ class BoundedInputWriter:
         try:
             while self._serve_one_request():
                 pass
-        except Exception as error:
+        except Exception as error:  # noqa: BLE001  the writer fails every waiting request, then ends
             self._fail_active_and_pending(error)
         finally:
             self._close_stdin()

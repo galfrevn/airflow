@@ -627,7 +627,7 @@ class Executor(CursorActions):
             return snap.binding is None
         try:
             cur = front()
-        except Exception:
+        except Exception:  # noqa: BLE001  a failed injected front-app read means the target is unconfirmed
             return False
         if not isinstance(cur, dict) or not cur:
             return False
@@ -968,7 +968,7 @@ class Executor(CursorActions):
             from AppKit import NSRunningApplication
             from Foundation import NSBundle
             bid = NSBundle.bundleWithPath_(app_path).bundleIdentifier()
-        except Exception:
+        except Exception:  # noqa: BLE001  missing PyObjC or a failed bundle lookup only skips the launch wait
             return
         deadline = time.monotonic() + timeout
         waited = False

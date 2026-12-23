@@ -91,7 +91,7 @@ def allowed(environ=None, path: str | None = None, key_stored=None) -> bool:
         return False
     if key_stored is None:
         from . import secrets
-        key_stored = lambda: secrets.stored(KEY)      # noqa: E731
+        key_stored = lambda: secrets.stored(KEY)
     try:
         return bool(key_stored())
     except Exception:  # noqa: BLE001  not knowing is a no

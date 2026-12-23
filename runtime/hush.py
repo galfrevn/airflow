@@ -169,7 +169,7 @@ class StopListener:
     def _hear_or_stop(self, chunk: np.ndarray, is_key_open: bool | None) -> None:
         try:
             self._listen(chunk, is_key_open)
-        except Exception as error:
+        except Exception as error:  # noqa: BLE001  a failing stop listener must reset and never kill the audio loop
             self._stop_current()
             self._forget()
             print(f"stop listener failed ({type(error).__name__})", file=sys.stderr)

@@ -203,7 +203,7 @@ def test_result_cancels_a_blocked_send_and_stays_within_its_bound() -> None:
     def send() -> None:
         try:
             process.send("message " * 4000)
-        except Exception as error:
+        except Exception as error:  # noqa: BLE001  the sender thread hands whatever it raised to the assertion
             errors.append(error)
 
     sender = threading.Thread(target=send)

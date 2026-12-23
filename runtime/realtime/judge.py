@@ -48,7 +48,7 @@ class ScreenJudge:
     def _still_matches(self, evidence: Evidence) -> bool:
         try:
             return self._matches(evidence)
-        except Exception:  # An unreadable front cannot authorize sending screen evidence.
+        except Exception:  # noqa: BLE001  an unreadable front cannot authorize sending screen evidence
             return False
 
     def _matches(self, evidence: Evidence) -> bool:

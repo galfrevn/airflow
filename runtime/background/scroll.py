@@ -156,7 +156,7 @@ def _moved(accessibility: Accessibility, handle: object, before: tuple) -> bool:
 def _place(accessibility: Accessibility, handle: object) -> tuple[tuple[str, str], ...] | None:
     try:
         attributes = accessibility.attrs(handle, PLACE_ATTRIBUTES) or {}
-    except Exception:  # A place that cannot be read is not one a scroll can be verified from.
+    except Exception:  # noqa: BLE001  a place the native read fails on cannot verify a scroll
         return None
     if any(attributes.get(name) is None for name in PLACE_ATTRIBUTES):
         return None
@@ -167,7 +167,7 @@ def _place(accessibility: Accessibility, handle: object) -> tuple[tuple[str, str
 def _perform(accessibility: Accessibility, handle: object) -> int:
     try:
         answer = accessibility.AS.AXUIElementPerformAction(handle, SCROLL_TO_VISIBLE)
-    except Exception:  # An app that refuses the action leaves the page for the wheel strategy.
+    except Exception:  # noqa: BLE001  an app that refuses the native action leaves the page for the wheel strategy
         return -1
 
     return answer[0] if isinstance(answer, tuple) else answer

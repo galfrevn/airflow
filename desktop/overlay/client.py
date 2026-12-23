@@ -54,7 +54,7 @@ def _quietly(call: Callable[[], object]) -> None:
     """A dying helper is not an error: every call on it is swallowed."""
     try:
         call()
-    except Exception:
+    except Exception:  # noqa: BLE001  the overlay is cosmetic, so an injected call never fails the command
         pass
 
 
@@ -78,7 +78,7 @@ class Overlay:
             self._queue.clear()
             try:
                 proc = self._factory([sys.executable, *ARGV], str(ROOT))
-            except Exception:                       # no display, no AppKit, helper missing
+            except Exception:  # noqa: BLE001  the injected factory fails in many ways without a display or helper
                 self._proc = None
                 return False
             self._proc = proc
@@ -165,7 +165,7 @@ class Overlay:
         try:
             proc.wait(timeout=STOP_DEADLINE_S)
             exited = True
-        except Exception:                           # a stuck helper is of no use to anybody
+        except Exception:  # noqa: BLE001  a helper that cannot be waited on is killed next
             pass
         if not exited:
             _quietly(proc.kill)
@@ -209,7 +209,7 @@ class Overlay:
             try:
                 stdin.write(msg.to_json() + "\n")
                 stdin.flush()
-            except Exception:                       # broken pipe, closed file, dead process
+            except Exception:  # noqa: BLE001  any write failure of the injected helper pipe marks the helper dead
                 with self._cv:
                     self._proc = None
                     self._closing = True

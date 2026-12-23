@@ -217,9 +217,9 @@ def read(reader, app: dict | None = None, max_chars: int = MAX_CHARS, max_nodes:
         try:
             from .context import front_url
             url = front_url(reader)
-        except Exception:
+        except Exception:  # noqa: BLE001  a failed address read leaves the url empty while the title and text stay
             url = None
-    except Exception:
+    except Exception:  # noqa: BLE001  any reader failure yields an empty page rather than an error to the planner
         title, url, text, truncated = "", None, "", False
     return {"title": title, "url": url, "text": text, "chars": len(text),
             "truncated": truncated, "ms": round((time.perf_counter() - t0) * 1e3, 1)}
@@ -236,7 +236,7 @@ def selected(reader, app: dict | None = None) -> str:
         if focused is None:
             return ""
         text = attribute_text(reader.ax, focused, "AXSelectedText")
-    except Exception:
+    except Exception:  # noqa: BLE001  no readable selection is an empty selection, whatever the native read raised
         return ""
     return text or ""
 

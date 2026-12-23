@@ -18,7 +18,7 @@ def read_text_state(accessibility: Accessibility, handle: object) -> TextState:
         raw_range = _raw_attribute(accessibility, handle, SELECTION_RANGE_ATTRIBUTE)
         selection = _text_selection(value, raw_range, getattr(accessibility, "AS", None))
         is_stale = not _has_role(accessibility, handle)
-    except Exception:  # Text that cannot be read whole cannot be verified.
+    except Exception:  # noqa: BLE001  text the native reads cannot give whole cannot be verified
         return TextState(is_stale=not _has_role(accessibility, handle))
 
     return TextState(value=value, selected=selected, selection=selection, is_stale=is_stale)
@@ -27,21 +27,21 @@ def read_text_state(accessibility: Accessibility, handle: object) -> TextState:
 def _has_role(accessibility: Accessibility, handle: object) -> bool:
     try:
         return accessibility.attr_raw(handle, ROLE_ATTRIBUTE) is not None
-    except Exception:  # A role that cannot be read is not a target that can be trusted.
+    except Exception:  # noqa: BLE001  a role the native read fails on is not a target that can be trusted
         return False
 
 
 def _raw_attribute(accessibility: Accessibility, handle: object, name: str) -> object:
     try:
         raw = accessibility.attr_raw(handle, name)
-    except Exception:  # A failed raw read falls back to the converted one.
+    except Exception:  # noqa: BLE001  a failed raw native read falls back to the converted one
         raw = None
     if raw is not None:
         return raw
 
     try:
         return accessibility.attr(handle, name)
-    except Exception:
+    except Exception:  # noqa: BLE001  a converted native read that fails is no value, whatever the binding raised
         return None
 
 

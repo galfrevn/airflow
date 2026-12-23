@@ -135,7 +135,7 @@ class ScreenPictures:
         """A JPEG of the window in front, or None when it may not be taken or has not changed."""
         try:
             return self._picture()
-        except Exception:  # A failed capture, conversion or encode must not reach the conversation.
+        except Exception:  # noqa: BLE001  a failed capture, conversion or encode must not reach the conversation
             _warn_no_picture()
             return None
 

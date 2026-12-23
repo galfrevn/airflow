@@ -185,7 +185,7 @@ def set_ax_flags(reader, app: dict) -> None:
         if who == "*" or app.get("bundle_id") in (who or []):
             try:
                 reader.set_app_flag(app["pid"], flag, True)
-            except Exception:
+            except Exception:  # noqa: BLE001  a refused app flag on the injected reader only costs depth
                 pass
 
 

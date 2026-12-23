@@ -419,7 +419,7 @@ def _agent_call(agent: Callable[[str, str], dict], request: str, lang: str, max_
     def target() -> None:
         try:
             box["result"] = agent(request, lang)
-        except BaseException as e:                          # relayed to the caller below
+        except BaseException as e:  # noqa: BLE001  the agent's failure, of any type, is relayed to the caller
             box["error"] = e
 
     worker = threading.Thread(target=target, daemon=True)
@@ -548,7 +548,7 @@ def run_task(task: Task, lang: str, agent: Callable[[str, str], dict], host: obj
     except _Timeout:
         reason = "timeout"
 
-    except Exception as e:                                  # a broken task never stops the run
+    except Exception as e:  # noqa: BLE001  a failure on one task becomes its reason, never the end of the run
         reason = f"{'SETUP' if isinstance(e, SetupFailed) else type(e).__name__}: {e}"
 
     finally:

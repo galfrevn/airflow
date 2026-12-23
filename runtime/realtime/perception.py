@@ -145,7 +145,7 @@ class LiveObservation:
     def _is_stopped(self) -> bool:
         try:
             return bool(self._stopped())
-        except Exception:  # A raising stop signal must fail closed so no action can run.
+        except Exception:  # noqa: BLE001  a raising stop signal must fail closed so no action can run
             return True
 
 

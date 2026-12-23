@@ -154,14 +154,14 @@ def _raw_attribute(accessibility: Accessibility, handle: object, name: str) -> o
     """One attribute as the host hands it over, falling back to the converted read when it is None."""
     try:
         raw = accessibility.attr_raw(handle, name)
-    except Exception:
+    except Exception:  # noqa: BLE001  a failed raw native read falls back to the converted one
         raw = None
     if raw is not None:
         return raw
 
     try:
         return accessibility.attr(handle, name)
-    except Exception:
+    except Exception:  # noqa: BLE001  a converted native read that fails on a vanished element is no value
         return None
 
 
@@ -178,7 +178,7 @@ def _absolute_string(value: object) -> str | None:
         absolute_string = getattr(value, "absoluteString", None)
         if callable(absolute_string):
             absolute_string = absolute_string()
-    except Exception:
+    except Exception:  # noqa: BLE001  a native URL object whose accessor fails has no address
         return None
 
     return absolute_string if isinstance(absolute_string, str) else None

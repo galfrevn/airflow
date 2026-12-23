@@ -26,7 +26,7 @@ def _default_metadata(element: object, notification: str) -> NotificationMetadat
     try:
         from .host.axevents import describe_element
         return describe_element(element, notification)
-    except Exception:  # metadata enrichment is optional and must never break notifications
+    except Exception:  # noqa: BLE001  metadata enrichment is optional and must never break notifications
         return NotificationMetadata()
 
 
@@ -80,7 +80,7 @@ class Observer:
         describe = self._describe or _default_metadata
         try:
             metadata = describe(element, notification)
-        except Exception:  # a failed metadata read is no metadata, never a lost event
+        except Exception:  # noqa: BLE001  a failed metadata read is no metadata, never a lost event
             return NotificationMetadata()
         return metadata if isinstance(metadata, NotificationMetadata) else NotificationMetadata()
 
@@ -103,7 +103,7 @@ class Observer:
             for listener in tuple(self._listeners):
                 try:
                     listener(observed)
-                except Exception:  # listener crosses an injected boundary
+                except Exception:  # noqa: BLE001  a listener crosses an injected boundary and must not stop the others
                     continue
             self._cond.notify_all()
 
@@ -119,7 +119,7 @@ class Observer:
         for listener in listeners:
             try:
                 listener()
-            except Exception:  # listener crosses an injected boundary
+            except Exception:  # noqa: BLE001  a listener crosses an injected boundary and must not stop the others
                 continue
 
     def start(self) -> bool:
@@ -229,7 +229,7 @@ class Observer:
 def _stopped_safely(stopped: Callable[[], bool]) -> bool:
     try:
         return bool(stopped())
-    except Exception:  # a failing stop callback is treated as a stop request
+    except Exception:  # noqa: BLE001  a failing stop callback is treated as a stop request
         return True
 
 

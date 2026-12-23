@@ -287,7 +287,7 @@ class VisualTurn:
         """Treat a failing stop callback as a stop request."""
         try:
             return bool(self._stopped())
-        except Exception:
+        except Exception:  # noqa: BLE001  a stop check that raises is treated as a stop
             return True
 
     def _create_watch(self, screen: PictureScreen, context: PictureContext, initial: View) -> Watch:

@@ -46,7 +46,7 @@ def view_of(captured: Captured) -> View | None:
         from ..frames.encode import grayscale_thumbnail
 
         thumbnail = grayscale_thumbnail(picture, THUMBNAIL_LONGEST_EDGE_IN_PIXELS, time.monotonic())
-    except Exception:  # A failed conversion is no observation and must never break the watch.
+    except Exception:  # noqa: BLE001  a failed conversion is no observation and must never break the watch
         return None
 
     return View(number, frame, thumbnail)
@@ -89,7 +89,7 @@ def read_view(screen: PictureScreen, context: PictureContext,
 def _capture(screen: PictureScreen, context: PictureContext) -> Captured | None:
     try:
         captured = screen.capture(context)
-    except Exception:  # A failed capture is no observation and must never break the watch.
+    except Exception:  # noqa: BLE001  a failed capture is no observation and must never break the watch
         return None
 
     if captured is None or not screen.is_enabled():
@@ -101,7 +101,7 @@ def _capture(screen: PictureScreen, context: PictureContext) -> Captured | None:
 def _view(captured: Captured) -> View | None:
     try:
         return view_of(captured)
-    except Exception:  # A malformed view is no observation and must never break the watch.
+    except Exception:  # noqa: BLE001  a malformed view is no observation and must never break the watch
         return None
 
 

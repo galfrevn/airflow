@@ -45,7 +45,7 @@ class HeldMic:
         self._needs_stop = False
         try:
             self._stream = open_input(self._capture)
-        except Exception as error:  # noqa: BLE001  raw device errors stay behind the stable failure
+        except Exception as error:  # raw device errors stay behind the stable failure
             raise MicrophoneUnavailable(MICROPHONE_ERROR_MESSAGE) from error
         self._switch = threading.Thread(target=self._follow_the_key, name="microphone", daemon=True)
 
@@ -60,7 +60,7 @@ class HeldMic:
             self._switch.start()
         except Exception as error:  # noqa: BLE001  registration failures close the stream and hide raw details
             failure = self._mark_failure(error)
-            with suppress(Exception):  # noqa: BLE001  the registration failure stays the stable error
+            with suppress(Exception):  # the registration failure stays the stable error
                 self._stream.close()
             raise failure
         return self

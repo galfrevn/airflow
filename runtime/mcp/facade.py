@@ -119,7 +119,7 @@ class ServiceFacade:
                 snapshot = _read_screen(reader)
                 picture = self._picture(reader, snapshot) if include_picture else None
                 observation = Observation(text=snapshot.serialize(values=True), picture=picture)
-            except Exception:  # noqa: BLE001  a failed observation must still invalidate the old screen
+            except Exception:  # a failed observation must still invalidate the old screen
                 self._cancellation.discard_observation(mark, self._identity.clear)
                 raise
 

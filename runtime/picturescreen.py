@@ -188,7 +188,7 @@ class PictureScreen:
 
         try:
             accurate = captured.pixels.read_text(captured.image, level="accurate")
-        except Exception:  # A failed recognition cannot authorize a send.
+        except Exception:  # noqa: BLE001  a failed text recognition cannot authorize a send
             return False
 
         if not ocrprivacy.has_readable_labels(accurate) or ocrprivacy.has_sensitive_labels(accurate):
@@ -196,7 +196,7 @@ class PictureScreen:
 
         try:
             fast = captured.pixels.read_text(captured.image, level="fast")
-        except Exception:  # A failed recognition cannot authorize a send.
+        except Exception:  # noqa: BLE001  a failed text recognition cannot authorize a send
             return False
 
         return not ocrprivacy.has_sensitive_labels(fast)

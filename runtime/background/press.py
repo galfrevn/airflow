@@ -75,7 +75,7 @@ def _chosen_action(accessibility, handle) -> str | None:
 def _perform(accessibility, handle, action: str) -> int | None:
     try:
         answer = accessibility.AS.AXUIElementPerformAction(handle, action)
-    except Exception:  # A raised native call may already have performed the action.
+    except Exception:  # noqa: BLE001  a raised native call may already have performed the action
         return None
 
     return answer[0] if isinstance(answer, tuple) else answer

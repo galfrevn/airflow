@@ -82,7 +82,7 @@ class TypedCommandRunner:
         try:
             cancel()
             self._live.notify("state", value="idle", failed=True)
-        except BaseException as error:
+        except BaseException as error:  # noqa: BLE001  a failed cancel is reported and the command still ends
             self._report_cleanup_failure(error)
 
     def _report_cleanup_failure(self, error: BaseException) -> None:

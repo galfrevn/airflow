@@ -36,7 +36,7 @@ class Mishaps:
                 action = next(plan, None)
             except BrainError:
                 raise
-            except Exception as error:  # noqa: BLE001 - whatever breaks here costs the rest of one reply
+            except Exception as error:  # whatever breaks here costs the rest of one reply
                 record("reply", error)
                 self._replies_cut += 1
                 if self._replies_cut >= MOST_REPLIES_CUT:

@@ -39,7 +39,7 @@ def macos_language_tags(read: SystemLanguages | None = None) -> list[str]:
     """
     try:
         return (read or _read_ns_locale_languages)()
-    except Exception:
+    except Exception:  # noqa: BLE001  the injected or native locale read may fail, and no language is then reported
         return []
 
 

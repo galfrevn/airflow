@@ -331,7 +331,7 @@ def _read_stdin(handle: Callable[[AnyMessage], None], stop: Callable[[], None]) 
             AppHelper.callAfter(handle, msg)
             if isinstance(msg, Quit):
                 break
-    except Exception:                       # closed pipe, bad encoding: just leave quietly
+    except Exception:  # noqa: BLE001  a closed pipe, bad bytes or a failing handler end the reader quietly
         pass
     finally:
         AppHelper.callAfter(stop)

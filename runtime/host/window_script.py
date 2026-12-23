@@ -68,7 +68,7 @@ def browser_scripting_kind(browser_path: str) -> str | None:
     try:
         from Foundation import NSBundle
         bundle_id = str(NSBundle.bundleWithPath_(browser_path).bundleIdentifier())
-    except Exception:
+    except Exception:  # noqa: BLE001  missing PyObjC or a failed bundle lookup means no browser script applies
         return None
 
     from ..fast import config

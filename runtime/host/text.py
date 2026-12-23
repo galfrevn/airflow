@@ -52,7 +52,7 @@ def _service_numbers(services: object, value: object) -> tuple[int, int] | None:
         if callable(read_type) and read_type(value) != range_type:
             return None
         answer = read_value(value, range_type, None)
-    except Exception:  # A native value the services cannot decode is read from its description.
+    except Exception:  # noqa: BLE001  a native value that cannot be decoded is read from its description
         return None
 
     ok, raw = _answered_value(answer)
@@ -104,7 +104,7 @@ def _member(raw: object, name: str) -> object:
         return member
     try:
         return member()
-    except Exception:  # A host range whose accessor fails is an unavailable range.
+    except Exception:  # noqa: BLE001  a host range whose accessor fails is an unavailable range
         return None
 
 

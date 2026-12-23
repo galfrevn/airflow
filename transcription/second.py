@@ -100,7 +100,7 @@ class SecondOpinion:
             return ""
         try:
             return self._whole(chunks, code) if self._whole else self.hear(code, chunks)
-        except Exception as error:
+        except Exception as error:  # noqa: BLE001  a model that fails is not a reason to lose the command
             _report_cannot_hear(_WHOLE_SENTENCE_NAME if self._whole else _PER_LANGUAGE_NAME, error)
             return ""
 
@@ -139,7 +139,7 @@ class SecondOpinion:
     def _detected(self, identify: Callable[[list], tuple[str, str] | None], chunks: list) -> tuple[str, str] | None:
         try:
             result = identify(chunks)
-        except Exception as error:
+        except Exception as error:  # noqa: BLE001  a model that fails is not a reason to lose the command
             _report_cannot_hear(_LAST_RESORT_NAME, error)
             return None
 

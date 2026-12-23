@@ -44,7 +44,7 @@ def action_names(accessibility: Accessibility, handle: object) -> set[str]:
             return set()
 
         return {name for name in names if isinstance(name, str)}
-    except Exception:  # Native action queries can fail during iteration as well as on dispatch.
+    except Exception:  # noqa: BLE001  native action queries can fail during iteration as well as on dispatch
         return set()
 
 
@@ -122,14 +122,14 @@ def _raw_attribute(accessibility: Accessibility, handle: object, name: str) -> o
     """An attribute as the host hands it over, falling back to the converted read when it is None."""
     try:
         raw = accessibility.attr_raw(handle, name)
-    except Exception:  # A read that fails on a vanished element falls back to the converted read.
+    except Exception:  # noqa: BLE001  a failed raw native read falls back to the converted one
         raw = None
     if raw is not None:
         return raw
 
     try:
         return accessibility.attr(handle, name)
-    except Exception:
+    except Exception:  # noqa: BLE001  a converted native read that fails on a vanished element is no value
         return None
 
 
@@ -147,7 +147,7 @@ def _selection(accessibility: Accessibility, handle: object) -> str | None:
     # The ordinary attribute reader collapses timeouts and unsupported attributes into None.
     try:
         error, selected = accessibility.AS.AXUIElementCopyAttributeValue(handle, "AXSelectedText", None)
-    except Exception:  # Without a definite answer, no replacement is safe.
+    except Exception:  # noqa: BLE001  without a definite native answer, no replacement is safe
         return ""
 
     if error == ATTRIBUTE_UNSUPPORTED:

@@ -47,7 +47,7 @@ def _system_index() -> dict[str, str]:
     try:
         from Foundation import NSFileManager
         fm = NSFileManager.defaultManager()
-    except Exception:
+    except ImportError:
         fm = None
     out: dict[str, str] = {}
     found = []
@@ -63,7 +63,7 @@ def _system_index() -> dict[str, str]:
             try:
                 shown = str(fm.displayNameAtPath_(path))
                 keys.add(shown[:-4] if shown.endswith(".app") else shown)
-            except Exception:
+            except Exception:  # noqa: BLE001  a display name the native file manager cannot give is skipped
                 pass
         keys |= _localized_names(path)
         for k in keys:
@@ -87,7 +87,7 @@ def _localized_names(app_path: str) -> set:
     try:
         with open(os.path.join(app_path, "Contents", "Resources", "InfoPlist.loctable"), "rb") as f:
             table = plistlib.load(f)
-    except Exception:
+    except Exception:  # noqa: BLE001  a missing or malformed localization table only costs the localized names
         return out
     codes = tuple(available())
     for locale, d in table.items():
@@ -148,5 +148,5 @@ def is_browser(app_path: str) -> bool:
         from .fast import config
         b = NSBundle.bundleWithPath_(app_path)
         return b is not None and str(b.bundleIdentifier() or "") in (config().get("browser_bundles") or [])
-    except Exception:
+    except Exception:  # noqa: BLE001  any native bundle lookup failure means the app is not a known browser
         return False

@@ -222,7 +222,7 @@ class Watch:
     def _capture_view(self) -> View | None:
         try:
             return self._capture()
-        except Exception:  # capture crosses an injected boundary: any failure loses the watch
+        except Exception:  # noqa: BLE001  capture crosses an injected boundary, so any failure loses the watch
             return None
 
     def _has_ended(self) -> bool:
@@ -244,7 +244,7 @@ class Watch:
     def _is_stopped(self) -> bool:
         try:
             return bool(self._stopped())
-        except Exception:  # an authorization check that fails is a stopped watch
+        except Exception:  # noqa: BLE001  an authorization check that fails is a stopped watch
             return True
 
     def _mark_lost(self) -> None:

@@ -115,7 +115,7 @@ def _gone(via: str) -> Delivery:
 def _write(control: TextControl, attribute: str, text: str) -> object:
     try:
         return control.accessibility.set_attr(control.handle, attribute, text)
-    except Exception:  # A write that raised may already have reached the field.
+    except Exception:  # noqa: BLE001  a native write that raised may already have reached the field
         return CANNOT_COMPLETE
 
 
@@ -132,5 +132,5 @@ def _focus(control: TextControl, should_stop: Callable[[], bool]) -> None:
         if should_stop():
             return
         control.accessibility.set_attr(control.handle, "AXFocused", True)
-    except Exception:  # Focusing in another window is a hint; a refusal never fails the delivery.
+    except Exception:  # noqa: BLE001  focusing in another window is a hint, so no native failure fails the delivery
         return

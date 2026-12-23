@@ -130,7 +130,7 @@ class LivePlanner:
         except BrainError as error:
             outcome = _outcome_for(error)
             raise
-        except Exception as error:
+        except Exception as error:  # noqa: BLE001  a provider failure is re-raised sanitised
             outcome = "error"
             raise _sanitised(error) from None
         finally:
@@ -185,7 +185,7 @@ class LivePlanner:
         try:
             socket = self.connect(self.primary.api_key)
             return LiveExchange(socket, lambda: self._is_current(ticket))
-        except Exception as error:
+        except Exception as error:  # noqa: BLE001  any connect failure is re-raised sanitised after closing the socket
             if socket is not None:
                 socket.close()
             raise _sanitised(error) from None

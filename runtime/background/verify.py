@@ -125,7 +125,7 @@ def holds_text(accessibility: Accessibility, handle: object) -> bool:
     """Whether the control reports a text value it can take a new one into."""
     try:
         return field_text(accessibility, handle) is not None
-    except Exception:  # A value read that fails is not text a write can trust.
+    except Exception:  # noqa: BLE001  a value the native read fails on is not text a write can trust
         return False
 
 
@@ -136,7 +136,7 @@ def selection_covers_whole(accessibility: Accessibility, handle: object) -> bool
         if value is None:
             return False
         selected = field_text(accessibility, handle, "AXSelectedText")
-    except Exception:  # A control whose text cannot be read is not proved to be selected whole.
+    except Exception:  # noqa: BLE001  a control whose text the native read fails on is not proved to be selected whole
         return False
 
     return selected is not None and selected == value

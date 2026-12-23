@@ -143,7 +143,7 @@ class LiveExchange:
         except BrainError:
             self.close()
             raise
-        except Exception:
+        except Exception:  # noqa: BLE001  any failure in the exchange closes it and surfaces only the fixed message
             self.close()
             raise BrainError(FAILURE_MESSAGE) from None
 
@@ -191,7 +191,7 @@ class LiveExchange:
         text = json.dumps(event, separators=(",", ":"))
         try:
             self._socket.send(text, timeout)
-        except Exception:
+        except Exception:  # noqa: BLE001  an injected socket send failure is a protocol failure
             raise _ProtocolFailure() from None
 
     def _await_created(self, deadline: float, budget: _Budget) -> None:
@@ -231,7 +231,7 @@ class LiveExchange:
                 raw = self._socket.receive(timeout)
             except TimeoutError:
                 continue
-            except Exception:
+            except Exception:  # noqa: BLE001  an injected socket receive failure is a protocol failure
                 raise _ProtocolFailure() from None
             self._check_active()
             if self._monotonic() >= deadline:
@@ -249,7 +249,7 @@ class LiveExchange:
             raise _ProtocolFailure()
         try:
             is_current = self._current()
-        except Exception:
+        except Exception:  # noqa: BLE001  an injected currency check that fails ends the exchange as a protocol failure
             raise _ProtocolFailure() from None
         if not is_current:
             raise LiveInterrupted(INTERRUPTED_MESSAGE)
