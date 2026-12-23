@@ -14,7 +14,8 @@ import "../eggs.css";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Airflow: manejá tu computadora con la voz",
-  icons: { icon: "/icon.svg" },
+  icons: { icon: "/icon.svg", apple: "/apple-icon.png" },
+  manifest: "/manifest.webmanifest",
   description: "Airflow maneja tu Mac con la voz. Puede actuar antes de que termines la frase, el audio del micrófono se transcribe en tu Mac y el planificador en la nube es opcional.",
   openGraph: {
     url: "./",
