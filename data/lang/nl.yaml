@@ -157,7 +157,7 @@ scroll:
     scroll naar beneden, "scroll naar omlaag", "pagina naar beneden", "scherm omlaag", "scherm naar beneden"]
   up: ["scroll een stukje omhoog",
     scroll omhoog, pagina omhoog,
-    scroll naar boven, "pagina naar boven", "scherm omhoog", "scherm naar boven", "ga naar boven"]
+    scroll naar boven, "pagina naar boven", "scherm omhoog", "scherm naar boven"]
   top: [ga naar boven]
   bottom: [ga naar beneden]
 negation:

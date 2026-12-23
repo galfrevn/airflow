@@ -153,11 +153,11 @@ fast:
   months: [Januar, Februar, März, April, Mai, Juni, Juli, August, September, Oktober, November, Dezember]
 scroll:
   down: [runter scrollen, nach unten scrollen, seite runter,
-    scrolle nach unten]
+    scrolle nach unten, scroll nach unten, nach unten]
   up: [hoch scrollen, nach oben scrollen, seite hoch,
-    scrolle nach oben]
-  top: [ganz nach oben, nach oben]
-  bottom: [ganz nach unten, nach unten]
+    scrolle nach oben, scroll nach oben, nach oben]
+  top: [ganz nach oben]
+  bottom: [ganz nach unten]
 negation:
   negators: [nein, nicht, niemals, nie]
   correction: nein

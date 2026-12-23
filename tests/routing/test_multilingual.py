@@ -163,3 +163,29 @@ def test_one_short_scroll_preserves_direction_in_auto_mode(up: str, down: str) -
     for direction, command in (("up", up), ("down", down)):
         code = detect(command, default="en")
         assert [step.line for step in router.parse(command, code, final=True)] == [f"scroll {direction}"]
+
+
+@pytest.mark.parametrize("code", LANGUAGES)
+def test_no_scroll_phrase_is_listed_under_two_directions(code: str) -> None:
+    directions = lang.document(code).get("scroll") or {}
+    owners: dict[str, list[str]] = {}
+    for direction, phrases in directions.items():
+        for phrase in phrases:
+            owners.setdefault(" ".join(str(phrase).lower().split()), []).append(direction)
+
+    assert {phrase: found for phrase, found in owners.items() if len(found) > 1} == {}
+
+
+@pytest.mark.parametrize(("command", "line"), [
+    ("nach unten scrollen", "scroll down"),
+    ("scrolle nach unten", "scroll down"),
+    ("scroll nach unten", "scroll down"),
+    ("nach oben scrollen", "scroll up"),
+    ("scroll nach oben", "scroll up"),
+    ("nach unten", "scroll down"),
+    ("nach oben", "scroll up"),
+    ("ganz nach unten", "scroll bottom"),
+    ("ganz nach oben", "scroll top"),
+])
+def test_german_scroll_directions_mean_what_they_say(command: str, line: str) -> None:
+    assert [step.line for step in _router().parse(command, "de", final=True)] == [line]
