@@ -11,9 +11,7 @@ import yaml
 from . import aboutsearch, apps, counted, environment, negation, ownsearch, playback, quoted, references, routing
 from . import appswitch, clausewords, commandwords, dictation, jotted, lang as L, searchgrammar, visible
 from .pack import (
-    PackSource,
-    _Pack,
-    _content,
+    PackSource, _Pack, _content,
     _control_words,
     _player_line,
     _strip_phrases,
@@ -23,20 +21,14 @@ from .pack import (
 from .pack import scroll_phrases as _cached_scroll_phrases
 from .playback import TOKEN as _TOKEN, ends as _ends, starts as _starts
 from .progress.goals import parse_goal
-from .spokenaddress import address_of, may_continue
+from .spokenaddress import CLAUSE_TOKEN, address_of, has_address, may_continue, split_activity, typed_targets
 from .reacting.asked import is_of_what_comes
 from .site_catalog import _is_search_root as _is_search_root, config as config
 from .site_urls import (
-    _DOMAIN as _DOMAIN,
-    _SITES as _SITES,
-    _TLDS as _TLDS,
-    _site_address as _site_address,
-    player_key as player_key,
-    site_fact as site_fact,
-    site_handle_url as site_handle_url,
-    site_people_url as site_people_url,
-    site_search_url as site_search_url,
-    site_sort_url as site_sort_url,
+    _DOMAIN as _DOMAIN, _SITES as _SITES, _TLDS as _TLDS,
+    _site_address as _site_address, player_key as player_key, site_fact as site_fact,
+    site_handle_url as site_handle_url, site_people_url as site_people_url,
+    site_search_url as site_search_url, site_sort_url as site_sort_url,
 )
 from .until import repeatable_line, without_until
 from .verbindex import near as _near
@@ -219,7 +211,7 @@ class Router:
         """[(intent, verb length, folded tokens, raw tokens, text after the verb)] in spoken order."""
         p = self.pack(code)
         search_roots = config()["search_roots"]
-        found = list(_TOKEN.finditer(text))
+        found = list(CLAUSE_TOKEN.finditer(text))
         raw = [m.group(0) for m in found]
         tok = [L.fold(t) for t in raw]
         quoted_ranges = quoted.find_spans(text)
@@ -843,7 +835,7 @@ class Router:
         """Route an utterance, keeping context-dependent searches intact until speech ends."""
         if parse_goal(text, code) is not None or routing.phrases(code).is_interactive(text):
             return [Step(0, "goal", BRAIN if final else WAIT, None, text)]
-        parts = routing.split_open_and_activity(text, code) if final else None
+        parts = split_activity(text, code) if final else None
         if parts and not self.commands(code).find([L.fold(token) for token in _TOKEN.findall(parts[1])]).command:
             opened = self.parse(parts[0], code, final=True, site=site)
             return [*opened, Step(len(opened), "task", BRAIN, None, parts[1])]
@@ -886,7 +878,12 @@ class Router:
         requests = [visible.request(tokens, spoken or code, p) or p.controls.request(_control_words(p, tokens))
                     for _, _, tokens, _, _ in cl]
         has_control_request = len(cl) == 1 and bool(requests[0])
-        if final and not has_control_request:
+
+        addresses = typed_targets(cl)
+        if None in addresses.values():
+            return [Step(0, "open", BRAIN if final else WAIT, None, text)]
+
+        if final and not has_control_request and not addresses:
             control = self._whole_player(p, cl)
             if control and player_key(site, control):
                 return [Step(0, "player", READY, _player_line(control), text)]
@@ -900,12 +897,12 @@ class Router:
                 lines = (_app_line(path), *lines[1:])
             if lines:
                 return [Step(0, "recipe", READY, None, text, recipe=lines, is_unplaced=jotted.is_jotted(p, text))]
-        if final and (lines := dictation.written(p, text, len(cl))):
+        if final and not addresses and (lines := dictation.written(p, text, len(cl))):
             needs = "send" if dictation.is_sent(p, text) else "text"
             return [Step(0, "recipe", READY, None, text, recipe=lines, needs=needs)]
         if reference := references.detect(p, cl, text):
             return [Step(0, "reference", BRAIN if final else WAIT, None, text, reference=reference)]
-        if final:
+        if final and not addresses:
             trailing = self._trailing_search(p, text)
             if trailing is not None:
                 query, url = trailing
@@ -923,7 +920,7 @@ class Router:
         for i, (intent, vlen, tok, raw, after) in enumerate(cl):
             last = i == len(cl) - 1
             closed = final or not last
-            said = quoted.as_written(text, _TOKEN, raw)
+            said = quoted.as_written(text, CLAUSE_TOKEN, raw)
             is_unfinished = intent == "scroll" and closed and self._scroll_step(p, tok, closed)[0] == BRAIN
             if is_unfinished and self._verb(p, tok, 0)[0] == "open":
                 intent, vlen = self._verb(p, tok, 0)          # "andá al inicio" that never got to "de la página"
@@ -969,7 +966,9 @@ class Router:
             ordered = site_sort_url(self._results_page(steps, site), how) if how else None
             people = (self._people_step(p, tok, raw, vlen, after, site, closed, intent)
                       if intent in ("open", "want", "search", "none") else None)
-            if people is not None:            # one address, so "y abrí el primero" works on what it leaves
+            if i in addresses:
+                status, line = (READY, f'open_url "{addresses[i]}"') if closed else (WAIT, None)
+            elif people is not None:            # one address, so "y abrí el primero" works on what it leaves
                 status, line = people
             elif ordered:
                 # "show me the cheapest" where the way of ordering is known: the same results, by address
@@ -977,7 +976,6 @@ class Router:
             elif not closed and intent in ("open", "want") and may_continue(p, self._clean(p, tok[vlen:])):
                 status, line = WAIT, None
             elif domain and domain.group(1).lower().rsplit(".", 1)[-1] in _TLDS:
-                # "abrí example.com": an address needs no catalogue (and none of its words is a name to look up)
                 status, line = (READY, f'open_url "https://{domain.group(1).lower()}"') if (closed or soft) else (WAIT, None)
             elif intent in ("open", "want") and self._nth(p, tok[vlen:]):
                 # "abrí el primer video" is the first of what the page shows, not a site with a
@@ -1011,6 +1009,8 @@ class Router:
                 else:                                         # a web search when no site is open, or only a browser
                     status, line = READY, f'open_url "{known or web}"'
                     is_unplaced = is_unasked and not (asked or opened or site)
+            elif intent == "play" and addresses and has_address(after):
+                return [Step(0, "task", BRAIN if final else WAIT, None, text)]
             elif intent == "play":
                 after_tokens, after_quoted = playback.site_tokens(after)
                 named_url, words = playback.split_named_site(context, after_tokens, after_quoted)
